@@ -90,7 +90,7 @@ trade massimi al giorno, flat la sera sì/no, stop e target in punti.
 riga per riga dal tuo EasyLanguage, sul modello di `dpb.py` e `obo.py` (stato in variabili, `DEFAULT` con gli
 input, metodo `su_barra(ctx)`, ordini con `ctx.buy/sell_short/sell/buy_to_cover`, nomi dei segnali identici a
 quelli dell'EasyLanguage), e la riga in `backtest-engine/strategie/__init__.py` (simbolo, timeframe, punto 20,
-commissione 7,5 per lato, riscaldamento in giorni). Le due versioni devono fare la stessa cosa: la replica in
+commissione 7,5 per lato, riscaldamento in giorni; `notte=True` per un orizzonte daily o swing, che tiene le posizioni oltre la sessione; `sessione=True` per barre contate dall'apertura della sessione, come le barre di sessione di MultiCharts). Le due versioni devono fare la stessa cosa: la replica in
 MultiCharts lo verifica trade per trade. Il Lab accetta solo import di calcolo (`datetime`, `math`, ...) e
 rifiuta `os`, `open`, attributi con `_` (tranne `self._x`): scrivi codice di calcolo e basta.
 

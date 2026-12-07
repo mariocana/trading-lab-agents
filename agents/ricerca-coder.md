@@ -41,6 +41,17 @@ Il desk ti passa `ID` e, se è un secondo giro, l'errore da correggere.
    con `_` (tranne `self._x`).
 2. La riga in `backtest-engine/strategie/__init__.py`: simbolo, timeframe, punto,
    commissione per lato e giorni di riscaldamento, come le altre dello stesso mercato.
+   Due campi in più, solo se servono (dal 07/12/2026):
+   - `notte=True` se l'orizzonte dell'idea è daily o swing: il motore tiene le posizioni oltre la sessione
+     (senza, chiude tutto a fine sessione come SetExitOnClose). Il Lab rifiuta la run se `notte` non va
+     d'accordo con l'orizzonte.
+   - `sessione=True` se la regola vuole barre contate dall'apertura della sessione (a 4 ore: 17-21, 21-01,
+     ..., 13-16) invece che dall'orologio. L'apertura la prende dai dati, non da un orario scritto.
+   Il motore manda gli ordini a fine barra e li tiene attivi per tutta la barra dopo, come MultiCharts senza
+   Intrabar Order Generation. Se la regola vuole cancellare o rimandare un ordine dentro una barra lunga
+   (per esempio uno stop buy da cancellare se il prezzo tocca lo stop), fai girare la strategia sulle barre a
+   1 minuto con quelle lunghe come seconda serie (`tf=(1, 240)`, come `tf=(5, 15)` di `dpb`): l'ordine si
+   decide ogni minuto e in MultiCharts si replica identico.
 
 ## Come la carichi e provi che gira
 
