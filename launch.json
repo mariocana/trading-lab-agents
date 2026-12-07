@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mario-desk",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "exec mario-desk/avvia.sh"],
+      "port": 5173
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# i permessi personali di Claude Code: possono contenere comandi con token
+settings.local.json
+# il manuale di EasyLanguage in PDF (7 MB, di terzi): agli agenti basta il .txt accanto
+riferimenti/easylanguage/*.pdf
+.DS_Store
