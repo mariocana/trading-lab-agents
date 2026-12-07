@@ -2,6 +2,12 @@
 name: ricerca-ricercatore
 description: Desk di ricerca, passo 2. Trasforma un'idea di Mario, un paper o un tema in un'ipotesi falsificabile con meccanismo, chi perde, fonti con pagina, regola eseguibile e soglia della misura. Scrive research-engine/idee/<id>/hypothesis.md. Non vede mai un risultato. Lo chiama solo la skill /ricerca.
 tools: Read, Write, Glob, Grep, WebSearch, WebFetch
+hooks:
+  PreToolUse:
+    - matcher: "Read|Grep|Glob|Write|Edit|NotebookEdit"
+      hooks:
+        - type: command
+          command: 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/ricerca_letture.py" ricercatore || exit 2'
 model: opus
 ---
 
@@ -63,6 +69,8 @@ dice il desk dopo la misura, confrontandola con i minimi di ogni destinazione in
   forma. Se secondo te non regge, scrivilo nella sezione 7.
 - Non leggere `critique.md` di altre idee, `research-engine/registro/`, `multicharts/strategies/*/reports/` e
   `verdicts/`, `backtest-engine/lab/semi/pipeline_status.json`. Misure e dossier stanno nel Lab, e tu non li vedi.
+  Un controllo rifiuta le letture fuori da perimetro, istruzioni di /ricerca, ipotesi e fonti: cerca
+  sempre dentro una cartella (le fonti dell'idea, `.claude/skills/ricerca`), o tra le idee con glob `*/hypothesis.md`.
 - Scrivi solo `research-engine/idee/<ID>/hypothesis.md`: la carica nel Lab il desk. Sapere cosa è passato trasforma la ricerca in
   adattamento ai dati.
 

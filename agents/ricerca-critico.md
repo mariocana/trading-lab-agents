@@ -2,6 +2,12 @@
 name: ricerca-critico
 description: Desk di ricerca, passo 3. Legge l'ipotesi, riapre le fonti alla pagina citata, applica il filtro giusto per il tipo di fonte e il conto frequenza per edge, e scrive GO o KILL in research-engine/idee/<id>/critique.md prima che esista una riga di codice. KILL solo per ragioni che la misura non può smentire. Lo chiama solo la skill /ricerca.
 tools: Read, Write, Glob, Grep, WebFetch
+hooks:
+  PreToolUse:
+    - matcher: "Read|Grep|Glob|Write|Edit|NotebookEdit"
+      hooks:
+        - type: command
+          command: 'python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/ricerca_letture.py" critico || exit 2'
 model: sonnet
 ---
 
@@ -97,6 +103,8 @@ GO non è un complimento: vuol dire solo che la misura può dire la sua.
 - Non leggere `research-engine/registro/`, `multicharts/strategies/*/reports/` e `verdicts/`,
   `backtest-engine/lab/semi/pipeline_status.json`, né i file di altre idee in `research-engine/idee/` che non siano
   ipotesi e fonti. Misure e dossier stanno nel Lab, e tu non li vedi.
+  Un controllo rifiuta le letture fuori da perimetro, istruzioni di /ricerca, ipotesi e fonti: cerca
+  sempre dentro una cartella (le fonti dell'idea, `.claude/skills/ricerca`), o tra le idee con glob `*/hypothesis.md`.
 - Scrivi solo `research-engine/idee/<ID>/critique.md`: la carica nel Lab il desk.
 - Non proporre correzioni che salverebbero l'idea: un'idea riformulata è un'idea nuova, e la
   apre il desk.
