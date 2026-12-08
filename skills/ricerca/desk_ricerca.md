@@ -150,6 +150,12 @@ leggono gli agenti e lo fa rispettare il codice.
 > non la ricevono e lavorano con i minimi meno severi; dopo la misura il desk dice a quali conti l'idea può
 > andare, destinazione per destinazione, nel dossier. Le regole sotto su «una destinazione per idea» valgono
 > per le idee nate prima. I minimi in vigore sono quelli del perimetro nel Lab, non la tabella qui sotto.
+>
+> **Dal perimetro v6 (08/12/2026) decide il t della media per trade, non gli errori standard** (decisione di
+> Mario): gli errori standard tengono fissi vinto e perso medi e escono più alti del t, in mediana del 17% sui
+> report del Lab. Minimi v6: prop t ≥ 1,65 sull'IS e ≥ 1,5 sull'OOS, live 2,0 e 2,0; per tutte e due almeno
+> 100 trade nell'IS e 50 nell'OOS, la media per trade dell'OOS almeno metà di quella dell'IS, e il t senza il
+> miglior 1% dei trade sopra zero. La tabella sotto è quella del 17/11.
 
 Fino al 16/11 il desk aveva una sola coppia di minimi, pensata per la prop. Il perché della
 differenza è in [`prop_vs_live.md`](prop_vs_live.md).

@@ -48,16 +48,18 @@ edge zero peggiorava il basket. Serve positivo, non serve enorme.
 
 La soglia, misurata da noi e non dalla fonte:
 
-  - ECCESSO POSITIVO CON t >= 3 sull'in-sample 2020-2024, cioe' almeno tre errori standard
-    da zero. Per la fonte basta che il t sia plausibile: il numero vero lo misuriamo noi.
+  - IL t DELLA MEDIA PER TRADE SOPRA IL MINIMO DEL PERIMETRO sull'in-sample 2020-2024, al netto
+    di costi e slippage (dal v6, 08/12/2026: 1,65 per la prop, 2,0 per il live), con i trade
+    minimi e senza dipendere da pochi trade anomali. Era t >= 3 fino al 17/11. Per la fonte basta
+    che il t sia plausibile: il numero vero lo misuriamo noi.
   - BASSA CORRELAZIONE CON DRIFTPULLBACK, misurata sul P&L GIORNALIERO, non dedotta
     dall'orario. Nessuna sovrapposizione di posizioni non vuol dire correlazione nulla: nei
     giorni di trend un momentum d'apertura e DriftPullback guadagnano insieme.
   - FREQUENZA >= 0,4 TRADE AL GIORNO, circa 100 all'anno. Sotto, in una eval da 20-30
     giorni la gamba fa 8-12 trade e non smussa niente. Non c'e' un tetto inferiore piu' alto:
-    la frequenza minima vera la impone il t >= 3, perche' un eccesso piccolo ha bisogno di
-    molti trade per stare a tre errori standard (con 0,1R di eccesso e 0,9R di deviazione
-    servono ~730 trade sull'IS).
+    la frequenza minima vera la impone la soglia del t, perche' un vantaggio piccolo ha bisogno di
+    molti trade (t = media / deviazione x radice di N: con 0,1R di media e 0,9R di deviazione
+    servono ~220 trade per t 1,65 e ~320 per t 2,0 sull'IS).
 
 Dove guardare per prima cosa: la PRIMA ORA RTH, 08:30-09:30 CT, e' libera per costruzione
 (DriftPullback apre gli ingressi alle 09:30). E' un punto di partenza, non un vincolo: una
@@ -163,8 +165,8 @@ NON ELIMINATORI — scrivili sempre, decidono il prior:
 SELEZIONE SUL RISULTATO. Il vincitore di una gara (Strategy of the Month) e' il massimo di N
 forward da un mese: ~20 giorni, spesso 20-30 trade. E' un OOS vero ma cortissimo, e la scelta
 del migliore fra N e' una scelta sul rumore. Le regole sono scritte nel 2026, quindi anche il
-nostro OOS 2025-2026 e' in-sample per l'autore. Regola: ingresso in pipeline con t >= 3 sul
-nostro IS (N dei partecipanti: [manca], non e' nel regolamento); il vero OOS e' il forward
+nostro OOS 2025-2026 e' in-sample per l'autore. Regola: ingresso in pipeline con il t sopra il
+minimo del perimetro sul nostro IS (N dei partecipanti: [manca], non e' nel regolamento); il vero OOS e' il forward
 dalla data del PDF in poi. Vale lo stesso per qualunque «migliore di una classifica».
 
 Per ogni fonte, di quale livello e':
@@ -261,7 +263,8 @@ Le candidate **non entrano in pipeline automaticamente**. Il percorso resta:
 1. Una riga nell'`ingest_journal.md` con il verdetto.
 2. Per quelle che passano: `SPEC.md` in `mc/strategies/<Nome>/` = Stage 0, con ipotesi, chi
    perde, date IS/OOS, varianti pre-registrate e condizione di kill. Per una seconda gamba la
-   soglia da pre-registrare e' **t >= 3 sull'IS** e la correlazione giornaliera con DriftPullback.
+   soglia da pre-registrare e' **il t minimo del perimetro sull'IS** (dal v6: 1,65 prop, 2,0 live) e la
+   correlazione giornaliera con DriftPullback.
 3. **Prima dello Stage 1**: l'indicatore di misura dell'eccesso, controllato su un caso noto
    prima di leggere il risultato (`seconda_gamba.md`: sul VWAP Fade due bug hanno prodotto
    −34,66 e −15,47 dove il numero vero era +0,41).

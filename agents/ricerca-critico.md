@@ -81,6 +81,9 @@ Solo se vale almeno una di queste, e scrivi quale:
   resta sotto il minimo in dollari al giorno di ogni destinazione. Se almeno una destinazione non ha un
   minimo in dollari al giorno, il conto fallisce solo se l'edge dichiarato non copre il costo di un trade. Se passa nel caso favorevole e non in quello prudente è un punto debole,
   non un KILL.
+- **Non può arrivare ai trade minimi.** Con la frequenza massima che la regola permette, l'in-sample
+  2020-2024 non dà i `trade_min` trade del perimetro (dal v6, 08/12/2026): la misura non potrebbe mai
+  passare, qualunque numero esca.
 - **Servono dati che non abbiamo** e non si possono avere (book, dati proprietari).
 - **È una variante non dichiarata** di un'idea in `GIA_FATTO` o in `research-engine/idee/`: stessa regola
   con altre parole, senza la madre.

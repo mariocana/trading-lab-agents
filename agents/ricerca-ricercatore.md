@@ -59,6 +59,12 @@ dice il desk dopo la misura, confrontandola con i minimi di ogni destinazione in
    numero. La soglia non può stare sotto i minimi meno severi fra le destinazioni di `PERIMETRO`
    (quelli che bastano per almeno un tipo di conto); può essere più severa. Non scrivere per quale
    conto è: lo decide il desk.
+   **Dal perimetro v6 (08/12/2026) la soglia è sul t** della media per trade, al netto di costi e slippage
+   (`t_min`), con almeno `trade_min` trade nell'in-sample e il t senza il miglior 1% dei trade sopra
+   `t_senza_migliori_min`: un risultato fatto da pochi trade anomali non conta. Scrivi la soglia in t, e i
+   trade che ti aspetti nell'in-sample 2020-2024. L'eccesso sul caso e gli errori standard restano una
+   diagnosi di dove viene il vantaggio, non la soglia. Solo se `PERIMETRO` ha `errori_standard_min` e non
+   `t_min` (versioni fino alla v5), la soglia si scrive in errori standard.
 
 ## Regole
 

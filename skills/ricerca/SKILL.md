@@ -56,7 +56,10 @@ basta che l'idea possa andare ad almeno un conto. A loro passi solo `PERIMETRO`.
 
 Sei tu, dopo la misura, a dire a quali conti può andare: confronti la misura con i minimi di **ogni**
 destinazione (`prop`: una eval o un conto funded; `live`: soldi propri, anche in demo) e lo scrivi nel
-dossier, per esempio «prop sì, live no: errori standard sotto 3,0».
+dossier, per esempio «prop sì, live no: t 1,8 sotto 2,0». Dal perimetro v6 (08/12/2026) i minimi sono sul t
+della media per trade (`t_min`), con `trade_min` trade e il t senza il miglior 1% dei trade sopra
+`t_senza_migliori_min`; gli errori standard restano nella misura come diagnosi. Il Lab fa il confronto da sé:
+l'evento `measure` ha `sopra_per` e `mancati_per_destinazione`.
 
 Neanche il Lab vuole una destinazione (dal 07/12/2026): l'idea si registra senza, e la misura si legge
 contro i minimi di ogni destinazione. SOTTO SOGLIA vuol dire «sotto i minimi di ogni conto» e chiude
@@ -140,8 +143,9 @@ $LAB documento <id> critica research-engine/idee/<id>/critique.md        # dopo 
   se era più severa. Se rifiuta per il tetto mensile, l'idea aspetta: non si misura in altro modo.
 - **SOTTO SOGLIA chiude l'idea**: `$LAB uccidi <id> --passo measure --motivo "<i minimi mancati>"`.
   Non rimandare i numeri al ricercatore o al coder, e non proporre di cambiare un parametro.
-- **Il passo 6**: il dossier mette in fila, senza riscriverli, l'ipotesi, la critica e la misura (eccesso,
-  errori standard, trade al giorno, dollari al giorno per micro, periodo). In cima una riga con i conti a cui
+- **Il passo 6**: il dossier mette in fila, senza riscriverli, l'ipotesi, la critica e la misura (t, trade,
+  t senza il miglior 1% e quanto del netto fanno quei trade, eccesso, errori standard, trade al giorno, dollari
+  al giorno per micro, periodo). In cima una riga con i conti a cui
   può andare e perché (per ogni destinazione: sopra o sotto i suoi minimi; serve a `/lab` per scrivere la SPEC
   sulla via giusta), poi tre righe: cosa dice l'idea,
   cosa ha detto il critico, cosa dice la misura. **Non scriverlo in un file**: porta numeri e la cartella di
