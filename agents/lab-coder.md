@@ -65,6 +65,28 @@ blocco, che il Lab legge:
 Niente `via:` né `k-varianti:`: dal 30/11/2026 la costruzione non ha soglie di edge e la prova d'ingresso nel
 book prop passa con la via A o con il book. Niente `kill:`: le strategie le uccide Mario.
 
+Poi, obbligatorio dal 09/12/2026, il blocco con gli **intervalli della griglia** di robustezza (decisione d: si
+scrivono nella SPEC prima di qualsiasi run). Il Lab lo legge così com'è: un blocco di codice `griglia` con un
+oggetto JSON, input → lista di valori.
+
+````markdown
+## Griglia di robustezza
+```griglia
+{"StopTicks": [12, 16, 20, 24, 28], "FlatTime": [1425, 1440, 1455]}
+```
+````
+
+- I nomi sono **esattamente** quelli degli input (gli stessi nell'EasyLanguage e nel `DEFAULT` del Python).
+- Ogni lista contiene il **valore della SPEC** e si allarga di 1-2 passi per parte, con passi che abbiano senso
+  per la regola (un tick, un quarto d'ora, un decimo di ATR): la griglia chiede se il vantaggio regge accanto al
+  punto scelto, non cerca il punto migliore.
+- **2-3 input**, quelli che la regola fissa a giudizio (soglie, stop, orari, lunghezze). Non gli input di
+  servizio (`TickSize`, `NumContracts`, orari della sessione) né quelli che cambiano la natura della regola.
+- Il prodotto delle lunghezze è il numero dei punti: **al massimo 200**, meglio 30-80 (ogni punto è circa 10
+  secondi di motore su NQ a 1 minuto).
+- Scegli gli intervalli dalla regola, mai dai risultati (che comunque non vedi). La griglia gira solo sull'IS e
+  la chiede il desk; i suoi punti contano come prove nel DSR, quindi non allargarla senza motivo.
+
 Poi caricala e bloccala: il blocco è la pre-registrazione (prende il posto del commit).
 
 ```bash
@@ -88,7 +110,8 @@ trade massimi al giorno, flat la sera sì/no, stop e target in punti.
 
 **Poi la stessa strategia in Python per il motore** (`backtest-engine/README.md`): `backtest-engine/strategie/<SLUG>.py`
 riga per riga dal tuo EasyLanguage, sul modello di `dpb.py` e `obo.py` (stato in variabili, `DEFAULT` con gli
-input, metodo `su_barra(ctx)`, ordini con `ctx.buy/sell_short/sell/buy_to_cover`, nomi dei segnali identici a
+input con **valori fissi** (numeri scritti, niente calcoli né `**altro`: il Lab legge il `DEFAULT` senza
+eseguirlo, per la griglia), metodo `su_barra(ctx)`, ordini con `ctx.buy/sell_short/sell/buy_to_cover`, nomi dei segnali identici a
 quelli dell'EasyLanguage), e la riga in `backtest-engine/strategie/__init__.py` (simbolo, timeframe, punto 20,
 commissione 7,5 per lato, riscaldamento in giorni; `notte=True` per un orizzonte daily o swing, che tiene le posizioni oltre la sessione; `sessione=True` per barre contate dall'apertura della sessione, come le barre di sessione di MultiCharts). Le due versioni devono fare la stessa cosa: la replica in
 MultiCharts lo verifica trade per trade. Il Lab accetta solo import di calcolo (`datetime`, `math`, ...) e

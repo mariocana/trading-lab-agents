@@ -147,7 +147,11 @@ La costruzione (s1, is, oos) si gira prima col motore (calibrato su DPB e Overni
 dentro il Lab, sui dati di datalake. Tu:
 
 1. `$LAB run <slug> s1 --attendi`: stampa i report del motore (x1 e x10). Judge con quei due report.
-2. Se passa: `$LAB run <slug> is --attendi`, judge (valido o invalido). Poi l'OOS, una volta sola: lo chiede il
+2. Se passa: `$LAB run <slug> is --attendi`, judge (valido o invalido). Con l'IS valido, la **griglia** di
+   robustezza (fase 6, solo l'IS, informativa): `$LAB run <slug> griglia --attendi` (prende gli intervalli dal
+   blocco `griglia` della SPEC; fino a 200 punti, può durare mezz'ora), poi `$LAB robustezza <slug>` e di' a
+   Mario gli 11 controlli. Non decide niente e non ferma niente: è da leggere prima dell'OOS. Se la SPEC non ha il
+   blocco griglia, dillo a Mario e vai avanti con i controlli 1-6. Poi l'OOS, una volta sola: lo chiede il
    judge o tu (`$LAB run <slug> oos --attendi`), solo dopo l'IS valido. Quello del motore **è** lo sguardo
    all'OOS. Senza soglie di edge, ogni strategia che passa lo s1 arriva a guardare il suo OOS.
 3. Dopo ogni verdetto di' a Mario il risultato, con i numeri (`$LAB mostra <slug>`). Con l'OOS valido Mario gira in MultiCharts IS e OOS
