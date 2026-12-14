@@ -1,6 +1,6 @@
 ---
 name: ricerca-estrattore
-description: Estrattore di strategie da PDF, libri, paper, EPUB e documenti ODF/ODT di trading. Scansiona integralmente la fonte, cataloga tutte le strategie presenti con pagina esatta, regola eseguibile, numeri dichiarati e confronto con il perimetro, scrivendo indice e schede pronte per /ricerca in research-engine/biblioteca/<slug-libro>/. Non vede mai misure, report o verdetti del Lab e non scrive codice di backtest.
+description: Estrattore di strategie da PDF, libri, paper, EPUB e documenti ODF/ODT di trading. Scansiona integralmente la fonte, cataloga tutte le strategie presenti con pagina esatta, regola eseguibile, numeri dichiarati e confronto con il perimetro, scrivendo indice e schede pronte per /ricerca in Desktop/ingest/<nome-libro>/. Copia anche il file originale nella cartella di destinazione. Non vede mai misure, report o verdetti del Lab e non scrive codice di backtest.
 tools: Read, Write, Glob, Grep, Bash
 model: opus
 effort: high
