@@ -167,9 +167,7 @@ differenza è in [`prop_vs_live.md`](prop_vs_live.md).
 | Dollari al giorno per micro | almeno $10 | nessun minimo |
 | Media per trade | non guardata | stampata contro $7 per micro, non uccide |
 
-- **Cosa non cambia.** Orizzonti, mercati e tetto mensile sono gli stessi. Il live oggi resta
-  intraday e flat a fine giornata: per tenere una posizione overnight serve accendere daily, che
-  non ha ancora una misura.
+- **Cosa non cambia.** Orizzonti, mercati e tetto mensile sono gli stessi per le due destinazioni.
 - **Cosa il desk non guarda nemmeno per il live.** Concentrazione per anno, robustezza al cambio
   di regime e drawdown a cinque anni restano criteri di `/lab`, non della misura preliminare.
 - **Una destinazione per idea.** Non si cambia dopo la nascita: la stessa idea per l'altra
@@ -317,8 +315,6 @@ Dal 12/11/2026 multicharts sta in questo repository, in `multicharts/`.
 
 | | oggi | alternativa |
 |---|---|---|
-| Quando accendere daily e swing | spenti: prima serve uno storico giornaliero e una misura per quell'orizzonte | |
-| Mercati | NQ ed ES | esportare GC e CL da MultiCharts (in `motore` sono «da fare»); BTC da Binance |
 | Tetto mensile | 8 | un altro numero nel perimetro del Lab |
 | Chi tiene il conto totale delle idee per la soglia t di `pipeline_live.md` | il Lab (`$LAB stato --idee`; `ricerca status` legge solo il registro congelato), letto a mano quando `/lab` scrive la SPEC | un conto in `lab.py` |
 | Le idee dei praticanti | alla pari dei paper | solo paper |
