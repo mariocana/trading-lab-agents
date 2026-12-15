@@ -127,18 +127,19 @@ sono altre quattro.
 
 Sta nel Lab, come impostazione `perimetro` versionata (`python3 backtest-engine/lab/cliente.py --ruolo agente impostazione perimetro`), e lo cambia solo Mario. Lo leggono gli agenti. Il vecchio `research-engine/perimetro.yaml` è stato tolto il 15/12/2026: la sua prima versione resta come seme storico in `backtest-engine/lab/semi/`.
 
-| cosa | oggi | chi lo fa rispettare |
-|---|---|---|
-| Orizzonti | **intraday acceso**; daily e swing spenti | `$LAB idea` rifiuta un orizzonte spento |
-| Vincoli dell'orizzonte | intraday: flat a fine giornata | il critico |
-| Mercati | NQ ed ES (hanno lo storico a 1 minuto); GC, CL e BTC senza dati | `$LAB idea` rifiuta un mercato senza dati |
-| Destinazioni | `prop` e `live`, scelta alla nascita dell'idea; `prop` se non la dici | `$LAB idea` rifiuta una destinazione sconosciuta |
-| Minimi della misura | dipendono dalla destinazione, vedi sotto | il Lab, alla misura: SOPRA o SOTTO SOGLIA |
-| Tetto mensile | 8 idee nuove alla misura, dalle due porte insieme | il Lab rifiuta la nona |
+**Quali orizzonti sono accesi, quali mercati hanno i dati, i minimi e il tetto si leggono solo dal Lab**
+(`impostazione perimetro`): questo file non li riporta, perché invecchierebbero. Qui sta solo chi li fa
+rispettare.
 
-- **Per accendere daily o swing non basta cambiare `attivo`.** Serve anche una misura per
-  quell'orizzonte (`misura:` nel file): oggi il motore legge barre a 1 minuto di una sessione,
-  e non c'è uno storico giornaliero su molti mercati. Con l'orizzonte acceso e la misura
+| cosa | chi lo fa rispettare |
+|---|---|
+| Orizzonti accesi e loro vincoli (es. intraday flat a fine giornata) | `$LAB idea` rifiuta un orizzonte spento; i vincoli li guarda il critico |
+| Mercati con dati | `$LAB idea` rifiuta un mercato senza dati |
+| Destinazioni | `$LAB idea` rifiuta una destinazione sconosciuta |
+| Minimi della misura | il Lab, alla misura: SOPRA o SOTTO SOGLIA |
+| Tetto mensile | il Lab rifiuta l'idea in più |
+
+- **Un orizzonte acceso vuole anche una misura** che lo sappia leggere: con l'orizzonte acceso e la misura
   mancante, `$LAB idea` rifiuta lo stesso.
 - **Un perimetro cambiato vale per le idee nuove.** Quelle già nel registro restano con
   l'orizzonte e il mercato del loro giorno.
