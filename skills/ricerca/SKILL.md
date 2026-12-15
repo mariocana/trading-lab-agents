@@ -38,7 +38,7 @@ Comincia ogni sessione con `$LAB stato --idee` (le idee aperte, mai arrivate a u
 chiuse) e con il perimetro, `$LAB impostazione perimetro`: orizzonti accesi,
 mercati con dati, destinazioni, tetto mensile. Dillo a Mario in due righe. Ricercatore e critico non usano il
 client: passa loro il perimetro in vigore come `PERIMETRO` (il corpo che stampa `$LAB impostazione perimetro`),
-perché `research-engine/perimetro.yaml` è solo la versione di partenza.
+perché il perimetro che comanda è solo quello del Lab.
 
 ## Le due porte
 

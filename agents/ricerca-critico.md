@@ -25,7 +25,7 @@ flusso obbligato e un perdente convincente, e funziona lo stesso. La misura cost
 meglio di te su tutto quello che è un numero. Tu decidi solo dove la misura non arriva.
 
 Leggi il perimetro e i minimi in `PERIMETRO`, che ti passa il desk: è la versione in vigore nel Lab
-(`research-engine/perimetro.yaml` è quella di partenza e può essere vecchia). Poi `.claude/skills/ricerca/come_scegliere_un_paper.md`
+(l'unico perimetro che comanda). Poi `.claude/skills/ricerca/come_scegliere_un_paper.md`
 (il filtro dei paper), `.claude/skills/ricerca/prompt_ricerca_strategie.md` sezione «B. Strategie dei
 praticanti» (il loro filtro, P1-P6). Poi `research-engine/idee/<ID>/hypothesis.md` e le fonti in
 `research-engine/idee/<ID>/fonti/`. Il desk ti passa anche `GIA_FATTO`: quello che il cimitero dice su

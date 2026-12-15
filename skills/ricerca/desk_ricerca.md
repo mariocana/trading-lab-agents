@@ -125,8 +125,7 @@ sono altre quattro.
 
 ## Il perimetro
 
-Sta in [`research-engine/perimetro.yaml`](../research-engine/perimetro.yaml) e si cambia con un commit. Lo
-leggono gli agenti e lo fa rispettare il codice.
+Sta nel Lab, come impostazione `perimetro` versionata (`python3 backtest-engine/lab/cliente.py --ruolo agente impostazione perimetro`), e lo cambia solo Mario. Lo leggono gli agenti. Il vecchio `research-engine/perimetro.yaml` è stato tolto il 15/12/2026: la sua prima versione resta come seme storico in `backtest-engine/lab/semi/`.
 
 | cosa | oggi | chi lo fa rispettare |
 |---|---|---|
@@ -285,7 +284,7 @@ L'ultima riga è il lavoro sui dati che questa proposta richiede davvero.
 |---|---|---|
 | Skill del desk di ricerca | `.claude/skills/ricerca/` | nuova |
 | Ricercatore, critico, coder | `.claude/agents/ricerca-*.md` | nuovi |
-| Perimetro | `research-engine/perimetro.yaml`, `research-engine/src/ricerca/perimetro.py` | nuovo |
+| Perimetro | impostazione `perimetro` del Lab, `research-engine/src/ricerca/perimetro.py` | nuovo |
 | Comandi `idea`, `measure`, `kill` | `research-engine/src/ricerca/cli.py` | nuovi |
 | Voci `idea`, `measure`, `killed` | `research-engine/src/ricerca/registry.py` | nuove |
 | Misura | `backtest-engine/misura.py` | nuova |
@@ -319,7 +318,7 @@ Dal 12/11/2026 multicharts sta in questo repository, in `multicharts/`.
 |---|---|---|
 | Quando accendere daily e swing | spenti: prima serve uno storico giornaliero e una misura per quell'orizzonte | |
 | Mercati | NQ ed ES | esportare GC e CL da MultiCharts (in `motore` sono «da fare»); BTC da Binance |
-| Tetto mensile | 8 | un altro numero in `perimetro.yaml` |
+| Tetto mensile | 8 | un altro numero nel perimetro del Lab |
 | Chi tiene il conto totale delle idee per la soglia t di `pipeline_live.md` | il registro di qui (`ricerca status`), letto a mano quando `/lab` scrive la SPEC | un conto in `lab.py` |
 | Le idee dei praticanti | alla pari dei paper | solo paper |
 

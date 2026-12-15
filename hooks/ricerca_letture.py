@@ -4,7 +4,6 @@
 Gira prima di ogni Read, Grep, Glob, Write ed Edit dei due agenti (hook nel loro frontmatter) e lascia passare
 solo quello che serve a scrivere un'ipotesi o una critica:
 
-- il perimetro di partenza, `research-engine/perimetro.yaml`;
 - le istruzioni di /ricerca, `.claude/skills/ricerca/`;
 - di ogni idea, `hypothesis.md` e le fonti in `fonti/`; il critico anche `critique.md`, che scrive e rilegge.
 
@@ -29,8 +28,8 @@ RADICE = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)
 _CASO = (lambda x: x.lower()) if sys.platform == "darwin" else (lambda x: x)
 IDEE = "research-engine/idee"
 DIR_LIBERE = [".claude/skills/ricerca", f"{IDEE}/*/fonti"]          # tutto quello che c'è dentro
-FILE_LIBERI = {"ricercatore": ["research-engine/perimetro.yaml", f"{IDEE}/*/hypothesis.md"],
-               "critico": ["research-engine/perimetro.yaml", f"{IDEE}/*/hypothesis.md", f"{IDEE}/*/critique.md"]}
+FILE_LIBERI = {"ricercatore": [f"{IDEE}/*/hypothesis.md"],
+               "critico": [f"{IDEE}/*/hypothesis.md", f"{IDEE}/*/critique.md"]}
 SCRIVE = {"ricercatore": f"{IDEE}/*/hypothesis.md", "critico": f"{IDEE}/*/critique.md"}
 
 

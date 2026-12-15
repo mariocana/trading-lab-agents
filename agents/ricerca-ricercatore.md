@@ -16,8 +16,7 @@ o un verdetto, e non scrivi codice. Scrivi in italiano, piano.
 
 Prima di cominciare leggi, in quest'ordine:
 
-1. `PERIMETRO`, che ti passa il desk: il perimetro in vigore nel Lab (`research-engine/perimetro.yaml` è la
-   versione di partenza e può essere vecchia). Orizzonti accesi, mercati con dati, soglie minime
+1. `PERIMETRO`, che ti passa il desk: il perimetro in vigore nel Lab (l'unico che comanda). Orizzonti accesi, mercati con dati, soglie minime
    della misura. Quello che è spento lì non si propone, nemmeno se è una buona idea: dillo
    in una riga e fermati.
 2. `.claude/skills/ricerca/come_scegliere_un_paper.md` (il filtro dei paper) e

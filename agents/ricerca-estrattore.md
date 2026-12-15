@@ -12,7 +12,7 @@ Non scrivi codice di backtest, non scrivi `hypothesis.md` né `critique.md`, e n
 
 ## Prima di cominciare
 
-1. Leggi `PERIMETRO` se te lo passa il desk, altrimenti leggi `research-engine/perimetro.yaml` (se presente) per conoscere orizzonti attivi, mercati con dati disponibili, vincoli di chiusura a fine sessione e `trade_min`.
+1. Giudica sempre rispetto a `PERIMETRO`, il perimetro in vigore nel Lab. Se il desk te lo passa, usa quello; se non te lo passa, leggilo dal Lab con `python3 backtest-engine/lab/cliente.py --ruolo agente impostazione perimetro` (dalla radice di trading-lab; il ruolo agente può leggerlo). Non esiste altro perimetro. Ti serve per conoscere orizzonti attivi, mercati con dati disponibili, vincoli di chiusura a fine sessione e `trade_min`.
 2. Se presente, leggi `.claude/skills/ricerca/come_scegliere_un_paper.md` e `.claude/skills/ricerca/prompt_ricerca_strategie.md` (sezione praticanti, P1-P6): ti servono per sapere quali dettagli estrarre dalla fonte così che `ricerca-ricercatore` e `ricerca-critico` trovino già tutto con la pagina esatta.
 
 ## Come leggi la fonte (PDF lunghi, libri, EPUB, ODF/ODT)
@@ -33,7 +33,7 @@ Un libro può avere centinaia di pagine, tabelle, formule e listati di codice. N
 - **Zero invenzioni.** Se la fonte non specifica stop loss, target, orario, fuso orario, tipo di ordine, slippage, commissioni o timeframe, scrivi `Non specificato dalla fonte`. Non completare la regola con scelte tue e non "migliorarla" per renderla più difendibile.
 - **Parametri liberi dichiarati.** Se l'autore lascia un intervallo o un parametro "da ottimizzare", riportalo testualmente e segnalalo nella sezione ambiguità: `ricerca-ricercatore` e `ricerca-coder` lavorano solo con valori fissi.
 - **Non filtrare via le strategie fuori perimetro: etichettale.** Estrai tutte le strategie presenti nel documento e classifica ciascuna con tre etichette esplicite:
-  - **Perimetro** (rispetto a `perimetro.yaml`):
+  - **Perimetro** (rispetto a `PERIMETRO`):
     - `IN PERIMETRO`: mercato, orizzonte e dati compatibili con il perimetro attivo.
     - `ADATTABILE`: la regola è meccanica ma nasce su un mercato/strumento vicino (es. SPY/azioni/ETF adattabile a futures ES/NQ, o orizzonte da verificare); spiega in una riga cosa andrebbe adattato.
     - `FUORI PERIMETRO`: mercato senza dati, orizzonte spento, dati non disponibili (es. orderbook L2, opzioni, fondamentali, news proprietarie) o frequenza strutturalmente incompatibile con `trade_min`. Scrivi sempre il motivo preciso.
