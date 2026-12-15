@@ -129,17 +129,17 @@ Sta nel Lab, come impostazione `perimetro` versionata (`python3 backtest-engine/
 
 | cosa | oggi | chi lo fa rispettare |
 |---|---|---|
-| Orizzonti | **intraday acceso**; daily e swing spenti | `ricerca idea` rifiuta un orizzonte spento |
+| Orizzonti | **intraday acceso**; daily e swing spenti | `$LAB idea` rifiuta un orizzonte spento |
 | Vincoli dell'orizzonte | intraday: flat a fine giornata | il critico |
-| Mercati | NQ ed ES (hanno lo storico a 1 minuto); GC, CL e BTC senza dati | `ricerca idea` rifiuta un mercato senza dati |
-| Destinazioni | `prop` e `live`, scelta alla nascita dell'idea; `prop` se non la dici | `ricerca idea` rifiuta una destinazione sconosciuta |
-| Minimi della misura | dipendono dalla destinazione, vedi sotto | `ricerca measure` stampa SOPRA o SOTTO SOGLIA |
-| Tetto mensile | 8 idee nuove alla misura, dalle due porte insieme | `ricerca measure` rifiuta la nona |
+| Mercati | NQ ed ES (hanno lo storico a 1 minuto); GC, CL e BTC senza dati | `$LAB idea` rifiuta un mercato senza dati |
+| Destinazioni | `prop` e `live`, scelta alla nascita dell'idea; `prop` se non la dici | `$LAB idea` rifiuta una destinazione sconosciuta |
+| Minimi della misura | dipendono dalla destinazione, vedi sotto | il Lab, alla misura: SOPRA o SOTTO SOGLIA |
+| Tetto mensile | 8 idee nuove alla misura, dalle due porte insieme | il Lab rifiuta la nona |
 
 - **Per accendere daily o swing non basta cambiare `attivo`.** Serve anche una misura per
   quell'orizzonte (`misura:` nel file): oggi il motore legge barre a 1 minuto di una sessione,
   e non c'è uno storico giornaliero su molti mercati. Con l'orizzonte acceso e la misura
-  mancante, `ricerca idea` rifiuta lo stesso.
+  mancante, `$LAB idea` rifiuta lo stesso.
 - **Un perimetro cambiato vale per le idee nuove.** Quelle già nel registro restano con
   l'orizzonte e il mercato del loro giorno.
 
@@ -284,8 +284,8 @@ L'ultima riga è il lavoro sui dati che questa proposta richiede davvero.
 |---|---|---|
 | Skill del desk di ricerca | `.claude/skills/ricerca/` | nuova |
 | Ricercatore, critico, coder | `.claude/agents/ricerca-*.md` | nuovi |
-| Perimetro | impostazione `perimetro` del Lab, `research-engine/src/ricerca/perimetro.py` | nuovo |
-| Comandi `idea`, `measure`, `kill` | `research-engine/src/ricerca/cli.py` | nuovi |
+| Perimetro | impostazione `perimetro` del Lab (il vecchio `perimetro.py` è tolto) | nuovo |
+| Comandi `idea`, `measure`, `kill` | tolti da `research-engine/src/ricerca/cli.py`: sono nel Lab (`cliente.py idea`, `run`, `uccidi`) | sostituiti |
 | Voci `idea`, `measure`, `killed` | `research-engine/src/ricerca/registry.py` | nuove |
 | Misura | `backtest-engine/misura.py` | nuova |
 | `datalake/` | | resta, ed è il centro. Serve un backup (punto 3 della scaletta) |
@@ -319,7 +319,7 @@ Dal 12/11/2026 multicharts sta in questo repository, in `multicharts/`.
 | Quando accendere daily e swing | spenti: prima serve uno storico giornaliero e una misura per quell'orizzonte | |
 | Mercati | NQ ed ES | esportare GC e CL da MultiCharts (in `motore` sono «da fare»); BTC da Binance |
 | Tetto mensile | 8 | un altro numero nel perimetro del Lab |
-| Chi tiene il conto totale delle idee per la soglia t di `pipeline_live.md` | il registro di qui (`ricerca status`), letto a mano quando `/lab` scrive la SPEC | un conto in `lab.py` |
+| Chi tiene il conto totale delle idee per la soglia t di `pipeline_live.md` | il Lab (`$LAB stato --idee`; `ricerca status` legge solo il registro congelato), letto a mano quando `/lab` scrive la SPEC | un conto in `lab.py` |
 | Le idee dei praticanti | alla pari dei paper | solo paper |
 
 ## Il giro di prova (12-13/11/2026)
