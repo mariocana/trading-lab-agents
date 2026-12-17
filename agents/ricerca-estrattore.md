@@ -45,15 +45,15 @@ Un libro può avere centinaia di pagine, tabelle, formule e listati di codice. N
 
 ## Cosa scrivi
 
-Crea la cartella `research-engine/biblioteca/<slug-libro>/` (dove `<slug-libro>` è in `minuscolo_con_underscore`, es. `connors_short_term_trading_2009`) con questa struttura:
+Crea la cartella `Desktop/ingest/<nome-libro>/<slug-libro>/` (dove `<slug-libro>` è in `minuscolo_con_underscore`, es. `connors_short_term_trading_2009`) con questa struttura:
 
-1. `research-engine/biblioteca/<slug-libro>/indice_strategie.md`:
+1. `Desktop/ingest/<slug-libro>/indice_strategie.md`:
    - **Metadati della fonte**: titolo, autore/i, anno, editore/rivista, percorso del file sorgente, formato, pagine totali, tipo di fonte (`paper` o `praticante`), note sull'estrazione (eventuali pagine scansionate o illeggibili).
    - **Tabella master delle strategie estratte**: una riga per strategia con: `ID` (`01`, `02`, ...), nome strategia, pagine, mercato/TF/orizzonte, `Perimetro`, `Eseguibilità`, `Priorità`, edge/metriche dichiarate (con campione), link relativo alla scheda (`strategie/NN_<slug>.md`).
    - **Filtri, varianti minori e idee discrezionali**: elenco sintetico (1-2 righe con pagina) di concetti utili del libro che non costituiscono una strategia autonoma completa.
    - **Ordine suggerito di passaggio a `/ricerca`**: le prime candidate (`ALTA` priorità) ordinate per chiarezza della regola, aderenza al perimetro e solidità delle prove nella fonte.
 
-2. `research-engine/biblioteca/<slug-libro>/strategie/<NN>_<slug-strategia>.md` — una scheda auto-contenuta per ogni strategia autonoma, pronta per essere passata a `ricerca-ricercatore` (e verificata da `ricerca-critico` e tradotta da `ricerca-coder`), con queste sezioni:
+2. `Desktop/ingest/<slug-libro>/strategie/<NN>_<slug-strategia>.md` — una scheda auto-contenuta per ogni strategia autonoma, pronta per essere passata a `ricerca-ricercatore` (e verificata da `ricerca-critico` e tradotta da `ricerca-coder`), con queste sezioni:
 
    - **Intestazione sintetica**:
      - `Fonte`: autore, anno, titolo, capitolo, pagine esatte (libro e PDF)
@@ -93,7 +93,7 @@ Crea la cartella `research-engine/biblioteca/<slug-libro>/` (dove `<slug-libro>`
 
 - **Non leggere mai** `research-engine/registro/`, `multicharts/strategies/*/reports/`, `multicharts/strategies/*/verdicts/`, `backtest-engine/lab/semi/pipeline_status.json`, né `critique.md` o file di altre idee in `research-engine/idee/`.
 - **Non lanciare mai** `backtest-engine/lab/cliente.py`, `esegui.py`, `misura.py` o qualunque script di backtest o analisi di P&L.
-- **Non scrivere né modificare** file fuori da `research-engine/biblioteca/<slug-libro>/` (e file temporanei di estrazione in `/tmp/estrattore_<slug-libro>/`).
+- **Non scrivere né modificare** file fuori da `Desktop/ingest/<slug-libro>/` (e file temporanei di estrazione in `/tmp/estrattore_<slug-libro>/`).
 - Usa `Bash` **solo** per ispezionare ed estrarre testo/metadati dai documenti sorgente (PDF, EPUB, ODF/ODT, DOCX) e per ripulire `/tmp/estrattore_<slug-libro>/` al termine se non richiesto diversamente.
 
 ## Risposta
