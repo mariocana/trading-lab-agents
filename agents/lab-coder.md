@@ -34,7 +34,7 @@ Il desk ti passa:
 
 ## Cosa leggi e cosa no
 
-Leggi: le regole in vigore (`$LAB regole`: la costruzione, la prova d'ingresso, le prop); le SPEC e il codice di altre
+Leggi: le regole in vigore (`$LAB regole`: la costruzione, le verifiche, i book delle prop); le SPEC e il codice di altre
 strategie **come esempi di forma** (`$LAB leggi drift_pullback spec` è il modello più completo; l'EasyLanguage con
 `$LAB esporta <slug> --a <file>`, o in `multicharts/strategies/*/` e `multicharts/lab/*/`); il materiale citato
 nell'idea. Se hai un dubbio su un costrutto EasyLanguage (ordini, `next bar`, `From Entry`, IntrabarPersist,
@@ -59,11 +59,20 @@ blocco, che il Lab legge:
 ## Pre-registrazione
 - attesa: <il t e il WR che ti aspetti in IS, e perché>
 - costi: <commissione per contratto per lato, e come entra lo slippage>
-- micro: <quanti micro per la prova d'ingresso nel book prop, di solito 1>
+- micro: <quanti micro nel book di una prop, di solito 1>
 ```
 
-Niente `via:` né `k-varianti:`: dal 30/11/2026 la costruzione non ha soglie di edge e la prova d'ingresso nel
-book prop passa con la via A o con il book. Niente `kill:`: le strategie le uccide Mario.
+Niente `via:` né `k-varianti:`: dal 30/11/2026 la costruzione non ha soglie di edge. Niente `kill:`: le strategie le
+uccide Mario.
+
+Come funziona oggi (dal 17/12/2026) per le prop, in breve: ogni prop di `prop_eval` può avere il suo book (una catena di
+versioni per prop, chiave = la prop, `$LAB book [PROP]`); una strategia può stare in più book e chi sceglie è Mario.
+Non ci sono prove d'ingresso, stati delle versioni (pronta, non entra, esclusa…) né blocchi morbidi: il book si cambia
+salvando una versione nuova. Le commissioni di base per il dal vivo e il Paperlab stanno in `commissioni_base`
+(impostazione versionata); dentro un book valgono i costi di quella prop. Nella pagina della strategia, la via A (il
+profilo prop su IS e OOS, con il trade peggiore) è una checklist sempre visibile e il gate marginale si lancia contro
+il book di una prop con "Misura contro il book di…": solo informativi, non decidono niente. Soglie e parametri non si
+copiano qui: stanno nel Lab (`verifica_prop`, `perimetro`, `prop_eval`) e si leggono con `$LAB regole`.
 
 Poi, obbligatorio dal 09/12/2026, il blocco con gli **intervalli della griglia** di robustezza (decisione d: si
 scrivono nella SPEC prima di qualsiasi run). Il Lab lo legge così com'è: un blocco di codice `griglia` con un
