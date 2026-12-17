@@ -26,8 +26,8 @@ cambi impostazioni. Non usare un altro ruolo.
 
 **La pipeline generale (dal 30/11/2026).** La **costruzione**: s1 (la meccanica: passa o bug), IS e OOS
 (validi se i preliminari tornano; nessuna soglia di edge). La costruzione finisce all'OOS. **La verifica prop
-non la giudichi tu** (dal 02/12/2026): è la prova d'ingresso contro il book in vigore, che Mario lancia dal tab
-Prop o il desk con `$LAB prova`. **Nessun verdetto manda al cimitero**: le strategie le uccide solo Mario.
+non la giudichi tu**: dal 17/12/2026 la prop non ha più la prova d'ingresso (ogni prop ha il suo book, che Mario
+cambia dal tab Prop). **Nessun verdetto manda al cimitero**: le strategie le uccide solo Mario.
 
 Il desk ti passa: `SLUG`, `FASE` (`s1`, `is`, `oos`), l'id del report (per `s1` anche quello del report ×10).
 Se Mario ha risposto a domande su un giudizio sospeso, il desk ti passa anche

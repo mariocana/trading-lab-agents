@@ -39,13 +39,14 @@ ciascuna destinazione si fa la **prova d'ingresso**:
   Nessuna soglia di edge: IS e OOS sono validi se i preliminari tornano (simbolo, timeframe, date, costi);
 - **Dal 02/12/2026 nessuna strategia ha uno stato di giudizio** (niente VALIDATED né LIVE, niente `$LAB live`):
   la costruzione finisce all'OOS, e dove gira lo decide Mario per destinazione (tab **Prop** e **Live** del desk,
-  `$LAB destinazione [prop|live]`). Ogni versione ha uno stato per destinazione, calcolato dal Lab: esclusa,
-  attiva (nel book), pronta, non entra, da riprovare, da provare;
-- **prova d'ingresso prop** (`$LAB prova <slug>`): contro il **book in vigore**, una volta per versione del book.
-  Passa **da sola** con la via A (il profilo prop del corso su IS e OOS: t, WR, R:R, DD), oppure **con il book**,
-  se ne alza il pass rate fuori campione (gate marginale) con il trade peggiore dell'IS entro il limite per micro.
-  Anche una strategia senza edge può passare, se aiuta il book. Nel book entra con una prova passata o con una
-  **deroga** scritta da Mario (blocco morbido);
+  `$LAB destinazione [live]`). Per il live ogni versione ha uno stato calcolato dal Lab: esclusa, attiva, pronta,
+  non entra, da riprovare, da provare;
+- **i book delle prop** (dal 17/12/2026): **ogni prop di prop_eval può avere il suo book** (una catena di versioni
+  per prop, creato solo per le prop che sceglie Mario; le altre non hanno un book). Si vede e si cambia dal tab
+  **Prop** (selettore della prop) o con `$LAB book [PROP]` (con la prop: ogni voce con il t dell'IS e dell'OOS contro
+  le soglie del perimetro). **Per la prop non ci sono più prove d'ingresso, stati delle versioni, esclusioni,
+  blocco morbido né deroghe**: Mario cambia il book come decide. Via A e gate marginale arriveranno nella pagina
+  della strategia (fase 2);
 - **prova d'ingresso live:** non ancora attiva (`verifica_live` è una bozza);
 - **nessun verdetto manda al cimitero.** Una prova che non passa resta scritta ("non entra") e la strategia resta
   dov'è. **Le uccide solo Mario** (`$LAB uccidi <slug> --passo user --motivo "..."`).
@@ -183,18 +184,11 @@ dentro il Lab, sui dati di datalake. Tu:
 
 ## Prova d'ingresso (prop)
 
-Dopo l'OOS. `$LAB destinazione` mostra il book in vigore e lo stato di ogni versione per la prop.
-1. **Il book** è quello in vigore nel Lab (impostazione `book`, oggi DPB + Gold pct1 + Overnight Bias ORB su
-   LucidFlex 50k): non lo scrivi tu, lo prende il Lab. Se Mario vuole provare contro un book diverso, prima cambia
-   il book (o usa il simulatore, che non decide niente).
-2. **I micro** della versione: chiedili a Mario se non sono nella SPEC (di solito 1).
-3. `$LAB prova <slug> --micro M`: il testo completo, l'esito e quante simulazioni avevano già incluso la versione.
-4. `passa` → la versione è **pronta**: di' a Mario che può aggiungerla al book (Impostazioni → book, o il tab
-   Prop), con quanti micro; la decisione è sua. `non passa` → **non entra**: di' a Mario cosa manca (via A: quale
-   criterio; book: Δ pass rate, giornata peggiore, trade peggiore). Può escluderla dalla prop
-   (`$LAB escludi <slug> --nota "..."`), aspettare un book diverso (allora è **da riprovare**), o metterla nel book
-   lo stesso con una **deroga**.
-   Contro lo stesso book la prova si fa una volta: altri micro sono una scelta da fare prima.
+Dal 17/12/2026 la prop **non ha più la prova d'ingresso** (né `$LAB prova`, `$LAB escludi` o stati per la prop):
+dopo l'OOS Mario decide dal tab Prop se e dove mettere la versione, nel book di una prop (ogni prop il suo).
+`$LAB book` elenca le prop con il loro book; `$LAB book <prop>` mostra le voci con i micro e il t dell'IS e
+dell'OOS (sotto la soglia del perimetro = da guardare). Il simulatore (`$LAB simula`) non decide niente. Tu non
+scrivi il book: lo cambia Mario. Via A e gate marginale (che erano la prova) tornano nella pagina della strategia.
 
 ## Conti e sentinella
 
