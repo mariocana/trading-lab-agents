@@ -108,13 +108,14 @@ stringere il target di un trend following ne distrugge il meccanismo (lasciar co
 
 # COSTI E UNITA' DI RISCHIO
 
-Costi con lo slippage ripiegato nella commissione, sul contratto grande, andata e ritorno:
-NQ $15 · GC $25 · ES $30. Sui micro Lucid la commissione e' $0,50 per lato sugli indici e
-$0,80 su MGC, ma il costo in proporzione e' piu' alto del grande: va rifatto il conto.
+Il costo di un trade e' commissione vera + slippage, due cose separate. La commissione vera per lato del
+contratto grande te la passa il desk come `COMMISSIONI`; lo slippage sono i tick per lato del perimetro
+in vigore, in `PERIMETRO`. Sui micro Lucid la commissione e' $0,50 per lato sugli indici e $0,80 su MGC, piu' lo
+slippage: il costo in proporzione e' piu' alto del grande, va rifatto il conto.
 
   - EDGE LORDO PER TRADE >= 3 VOLTE IL COSTO ANDATA-RITORNO. E' l'unico pavimento sui costi.
-    Una strategia con edge lordo $46 su GC contro $25 di costo e' morta: l'edge c'era, i
-    costi se ne mangiavano meta'. Valuta l'edge per trade contro il costo, mai in percentuale.
+    Una strategia il cui edge lordo e' meno del doppio del costo e' morta: l'edge c'e', ma i
+    costi se ne mangiano piu' di meta'. Valuta l'edge per trade contro il costo, mai in percentuale.
   - STOP DICHIARATO PRIMA, in punti fissi o in ATR con tetto e pavimento in punti. Dichiaralo
     in punti: il rischio per micro lo ricalcola il programma. Non c'e' un tetto in dollari:
     il numero di contratti lo decide il simulatore. Ma uno stop non dichiarato («al minimo

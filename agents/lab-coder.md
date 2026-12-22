@@ -58,7 +58,7 @@ blocco, che il Lab legge:
 ```markdown
 ## Pre-registrazione
 - attesa: <il t e il WR che ti aspetti in IS, e perché>
-- costi: <commissione per contratto per lato, e come entra lo slippage>
+- costi: <commissione vera per contratto per lato (`backtest-engine/lab/slippage.py`); lo slippage non è nella commissione: lo aggiunge il Lab dal perimetro>
 - micro: <quanti micro nel book di una prop, di solito 1>
 ```
 
@@ -110,7 +110,7 @@ correggi la SPEC, ricaricala (è una versione nuova) e bloccala: finché nessun 
 
 Dopo il blocco della SPEC. Scrivi `research-engine/idee/<SLUG>/<Nome>.txt` in EasyLanguage partendo dal codice
 di strategie simili (vedi sopra): input con i valori della SPEC, `SetExitOnClose` o uscita esplicita a fine sessione se la SPEC
-dice flat la sera, niente riferimenti a barre future, commissione e slippage come dice la SPEC. Poi
+dice flat la sera, niente riferimenti a barre future, commissione vera come dice la SPEC e Slippage a 0 sul grafico (lo aggiunge il Lab dal perimetro). Poi
 `research-engine/idee/<SLUG>/CHECKLIST_Stage1.md` come quella di GoldAsianRange: chart (simbolo, timeframe, Bar
 Magnifier, commissione, point value, sessione), periodo di 100 giorni, la tabella dei run con il nome del file
 xlsx da esportare, e cosa Mario deve guardare sul grafico. Nella checklist scrivi anche i valori per i controlli
@@ -122,7 +122,7 @@ riga per riga dal tuo EasyLanguage, sul modello di `dpb.py` e `obo.py` (stato in
 input con **valori fissi** (numeri scritti, niente calcoli né `**altro`: il Lab legge il `DEFAULT` senza
 eseguirlo, per la griglia), metodo `su_barra(ctx)`, ordini con `ctx.buy/sell_short/sell/buy_to_cover`, nomi dei segnali identici a
 quelli dell'EasyLanguage), e la riga in `backtest-engine/strategie/__init__.py` (simbolo, timeframe, punto 20,
-commissione 7,5 per lato, riscaldamento in giorni; `notte=True` per un orizzonte daily o swing, che tiene le posizioni oltre la sessione; `sessione=True` per barre contate dall'apertura della sessione, come le barre di sessione di MultiCharts). Le due versioni devono fare la stessa cosa: la replica in
+commissione vera per lato senza slippage (`COMMISSIONE_VERA_LATO` in `backtest-engine/lab/slippage.py`; CL 7,5), riscaldamento in giorni; `notte=True` per un orizzonte daily o swing, che tiene le posizioni oltre la sessione; `sessione=True` per barre contate dall'apertura della sessione, come le barre di sessione di MultiCharts). Le due versioni devono fare la stessa cosa: la replica in
 MultiCharts lo verifica trade per trade. Il Lab accetta solo import di calcolo (`datetime`, `math`, ...) e
 rifiuta `os`, `open`, attributi con `_` (tranne `self._x`): scrivi codice di calcolo e basta.
 

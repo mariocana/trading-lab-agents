@@ -39,6 +39,8 @@ chiuse) e con il perimetro, `$LAB impostazione perimetro`: orizzonti accesi,
 mercati con dati, destinazioni, tetto mensile. Dillo a Mario in due righe. Ricercatore e critico non usano il
 client: passa loro il perimetro in vigore come `PERIMETRO` (il corpo che stampa `$LAB impostazione perimetro`),
 perché il perimetro che comanda è solo quello del Lab.
+Passa loro anche `COMMISSIONI`: `COMMISSIONE_VERA_LATO` da `backtest-engine/lab/slippage.py` (per CL $7,50);
+lo slippage non è nella commissione, è nei tick del perimetro.
 
 ## Le due porte
 

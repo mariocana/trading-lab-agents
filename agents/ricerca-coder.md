@@ -40,7 +40,9 @@ Il desk ti passa `ID` e, se è un secondo giro, l'errore da correggere.
    `statistics`, `collections`, `itertools`, `functools`, `bisect`, e rifiuta `os`, `open`, `eval`, attributi
    con `_` (tranne `self._x`).
 2. La riga in `backtest-engine/strategie/__init__.py`: simbolo, timeframe, punto,
-   commissione per lato e giorni di riscaldamento, come le altre dello stesso mercato.
+   commissione per lato e giorni di riscaldamento. La commissione è quella vera, senza slippage
+   (`COMMISSIONE_VERA_LATO` in `backtest-engine/lab/slippage.py`; CL 7,5), non quella delle righe vecchie:
+   lo slippage lo aggiunge il Lab dal perimetro.
    Due campi in più, solo se servono (dal 07/12/2026):
    - `notte=True` se l'orizzonte dell'idea è daily o swing: il motore tiene le posizioni oltre la sessione
      (senza, chiude tutto a fine sessione come SetExitOnClose). Il Lab rifiuta la run se `notte` non va

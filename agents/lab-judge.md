@@ -57,8 +57,10 @@ sono il verbale e l'OOS del motore quando il desk te lo chiede (`$LAB run <SLUG>
    farlo passare. Le righe `via:` e `k-varianti:` della SPEC non contano più.
 3. **Preliminari.** Per ogni riga `DA CONFERMARE` controlla tu quello che la SPEC o la checklist permettono di
    controllare: simbolo e timeframe come da SPEC; range di date uguale a IS/OOS della SPEC (o ai 100 giorni
-   della checklist per `s1`); slippage a zero va bene se la SPEC o la checklist dicono che è dentro la
-   commissione o modellato nel codice; session template come da SPEC. Quello che non puoi verificare resta una
+   della checklist per `s1`); slippage a zero sul grafico va bene (lo aggiunge il Lab dal perimetro) e la
+   commissione deve essere quella della SPEC. Un report del motore del Lab con la commissione vera e la riga
+   `Slippage nel profitto` è corretto anche se la SPEC è di prima e dice la commissione con lo slippage
+   dentro (7,50, 15 o 12,50); session template come da SPEC. Quello che non puoi verificare resta una
    domanda per Mario.
    - una riga `PRELIMINARE NO`, o un `DA CONFERMARE` che risulta sbagliato (timeframe diverso, date diverse,
      commissione mancante) → il report è **invalido**: va rigirato.
