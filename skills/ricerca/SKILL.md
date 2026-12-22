@@ -39,8 +39,10 @@ chiuse) e con il perimetro, `$LAB impostazione perimetro`: orizzonti accesi,
 mercati con dati, destinazioni, tetto mensile. Dillo a Mario in due righe. Ricercatore e critico non usano il
 client: passa loro il perimetro in vigore come `PERIMETRO` (il corpo che stampa `$LAB impostazione perimetro`),
 perché il perimetro che comanda è solo quello del Lab.
-Passa loro anche `COMMISSIONI`: `COMMISSIONE_VERA_LATO` da `backtest-engine/lab/slippage.py` (per CL $7,50);
-lo slippage non è nella commissione, è nei tick del perimetro.
+Passa loro anche `SCHEDE`, quello che stampa `python3 backtest-engine/asset.py`: per ogni asset sessione,
+finestra, flat, orologio, punto, tick, commissione per lato e micro. Lo slippage non è nella commissione, è nei
+tick del perimetro. Per un mercato senza scheda dillo a Mario: la commissione vera va presa dal listino, non da
+un altro mercato.
 
 ## Le due porte
 
@@ -54,7 +56,7 @@ Le idee di Mario hanno la precedenza sul tetto mensile.
 
 Un'idea nasce senza tipo di conto. Ricercatore e critico non lo ricevono e non lo scelgono: scrivono
 la soglia e fanno il conto dei costi con i minimi meno severi fra le `destinazioni` del perimetro, cioè
-basta che l'idea possa andare ad almeno un conto. A loro passi solo `PERIMETRO`.
+basta che l'idea possa andare ad almeno un conto. A loro passi `PERIMETRO` e `SCHEDE` (sopra), mai un tipo di conto.
 
 Sei tu, dopo la misura, a dire a quali conti può andare: confronti la misura con i minimi di **ogni**
 destinazione (`prop`: una eval o un conto funded; `live`: soldi propri, anche in demo) e lo scrivi nel
@@ -71,7 +73,7 @@ l'idea; SOPRA vuol dire «va almeno a un conto», e la voce `measure` dice quali
 
 | passo | chi | cosa | nel Lab |
 |---|---|---|---|
-| 1 | tu | nome dell'idea (`minuscole_con_trattini_bassi`), orizzonte, mercato. `$LAB cerca <2-4 parole>`, che cerca anche nello storico di lab.py: è `GIA_FATTO`. Poi `$LAB idea` | l'idea, con il perimetro in vigore |
+| 1 | tu | nome dell'idea (`minuscole_con_trattini_bassi`), orizzonte, mercato: un asset fisso o tutti (sotto). `$LAB cerca <2-4 parole>`, che cerca anche nello storico di lab.py: è `GIA_FATTO`. Poi `$LAB idea` | l'idea, con il perimetro in vigore |
 | 2 | `ricerca-ricercatore` | ipotesi, meccanismo, chi perde, fonti con pagina, regola eseguibile, soglia | tu carichi `ipotesi` |
 | 3 | `ricerca-critico` | fonti riaperte, il filtro del tipo di fonte, conto dei costi | tu carichi `critica`: GO o KILL, e una riga `RISERVA` |
 | 4 | `ricerca-coder` | la regola come strategia del motore, caricata e controllata con la meccanica | il codice python, legato all'ipotesi |
@@ -91,6 +93,10 @@ Non cambiare il perimetro per farla entrare: il perimetro lo cambia Mario, nella
 strategia (non una simile: la stessa), nel Lab o nello storico di lab.py (`[storico lab.py]` in `cerca` e `stato`), di' a Mario a
 che punto è e chiedigli se vuole comunque passarla dal desk. Se dice sì, la misura sarà uno sguardo in più al
 suo in-sample: scrivilo nel dossier.
+
+**Asset fisso o tutti?** Se Mario non l'ha già detto, chiediglielo al passo 1. Con un asset solo il percorso è
+quello di questa pagina. Con tutti (ES, NQ, CL, GC, BTCUSDT) vale in più la sezione «Tutti gli asset».
+Un'idea legata a un mercato (apertura di New York, gamma 0DTE, VIX) resta ad asset singolo.
 
 Un paper: salvalo in `research-engine/idee/<id>/fonti/` (il PDF che Mario indica, o il link in un
 file `link.txt`) prima di chiamare il ricercatore.
@@ -143,7 +149,8 @@ $LAB documento <id> critica research-engine/idee/<id>/critique.md        # dopo 
   guardare. Poi confronta tu la misura con i minimi di ogni destinazione del
   perimetro, per sapere a quali conti può andare, e con la soglia che il ricercatore ha scritto nell'ipotesi,
   se era più severa. Se rifiuta per il tetto mensile, l'idea aspetta: non si misura in altro modo.
-- **SOTTO SOGLIA chiude l'idea**: `$LAB uccidi <id> --passo measure --motivo "<i minimi mancati>"`.
+- **SOTTO SOGLIA chiude l'idea** (con tutti gli asset solo a gruppo finito, e per i controlli conta la soglia
+  alzata: punti 5-8 di «Tutti gli asset»): `$LAB uccidi <id> --passo measure --motivo "<i minimi mancati>"`.
   Non rimandare i numeri al ricercatore o al coder, e non proporre di cambiare un parametro.
 - **Il passo 6**: il dossier mette in fila, senza riscriverli, l'ipotesi, la critica e la misura (t, trade,
   t senza il miglior 1% e quanto del netto fanno quei trade, eccesso, errori standard, trade al giorno, dollari
@@ -165,6 +172,47 @@ $LAB documento <id> critica research-engine/idee/<id>/critique.md        # dopo 
 
 Annota quello che non ha un comando (una domanda a Mario e la risposta, una scelta): `$LAB annota <id> "<testo>"`.
 Il diario passa sempre da `annota`, mai da `documento <id> nota`.
+
+## Tutti gli asset (dal 22/12/2026)
+
+La stessa regola provata su ES, NQ, CL, GC e BTCUSDT: cinque idee nel Lab (`<id>_es`, `<id>_nq`, `<id>_cl`,
+`<id>_gc`, `<id>_btcusdt`), una sola ipotesi e una sola critica. Il Lab non sa ancora che sono sorelle: **queste
+regole le applichi tu**. `<id>` da solo è il nome della cartella e del gruppo, non un'idea: dove il resto della
+pagina scrive `<id>` in un comando `$LAB` (documento, uccidi, annota, run) qui ci va lo slug di un asset (fino alla
+critica, quello del principale).
+
+1. **Prima di cominciare.** Chiedi a Mario l'asset principale e perché (BTCUSDT mai: è solo un controllo, finché
+   il funding non è nei costi). Conta i posti: `$LAB tetto`. Ne servono cinque; se sono meno, non si comincia:
+   dillo a Mario (può aspettare il mese nuovo o provare un asset solo).
+2. **Idea e ipotesi.** Crea per ora solo l'idea del principale, `<id>_<principale>`. La cartella di lavoro è una,
+   `research-engine/idee/<id>/`. Al ricercatore passa `ID = <id>`, `MERCATO = tutti`, `PRINCIPALE` e il
+   `MOTIVO` di Mario. Carica l'ipotesi sull'idea del principale, poi la critica.
+3. **Dopo la critica.** KILL: si uccide quell'idea e le altre non nascono. Se il critico segnala che l'idea è
+   legata a un mercato, di' a Mario che resta ad asset singolo e vai avanti con l'idea del principale come con
+   qualunque altra (gli altri asset non nascono). Con GO (e, se c'è `RISERVA: sì`, dopo il sì di Mario) crea le altre quattro, **senza `--madre`**
+   (non sono varianti), e carica su ciascuna la stessa ipotesi e poi la stessa critica.
+4. **Codice.** Al coder passa `ID = <id>` e `ASSET = tutti`: scrive un modello, genera i cinque file, li carica e
+   gira la meccanica su tutti. Controllala tu sui cinque, prima di misurarne anche uno.
+5. **Misura.** Di nuovo `$LAB tetto`: cinque posti liberi, altrimenti non ne misurare nessuno. Poi
+   `$LAB run <id>_<asset> misura --attendi` per tutti e cinque, il principale per primo, anche se va male. Non
+   uccidere nessuna idea finché non sono finite tutte e cinque. Una misura che si ferma (meno di due trade, o
+   senza un vinto e un perso) è «non misurabile» e resta una riga della tabella.
+6. **Le soglie.** `k` è il numero di asset dichiarati nell'ipotesi (cinque), anche quelli falliti o non
+   misurabili. Il principale si legge con i minimi del perimetro come sono. Ogni altro asset (controllo) si
+   promuove solo se passa i minimi di almeno una destinazione con `t_min` sostituito dalla soglia alzata (o da quella dell'ipotesi, se è più alta), da
+   calcolare per ogni destinazione con il suo `t_min` letto dal Lab:
+   `python3 -c "from statistics import NormalDist as N; n=N(); T,k=<t_min>,<k>; print(round(n.inv_cdf(1-(1-n.cdf(T))/k),2))"`
+   Il `sopra_per` del Lab usa la soglia normale: su un controllo non basta. Gli altri minimi (trade, t senza i
+   migliori, dollari al giorno) restano quelli, per ogni asset. I controlli che falliscono sono un avviso da
+   scrivere: non uccidono l'idea del principale.
+7. **Dossier.** Uno solo, con i cinque risultati tutti insieme: principale in testa, poi ES, NQ, CL, GC, BTCUSDT
+   nell'ordine fisso (mai ordinati per risultato), e per ogni riga ruolo, stato, gli stessi numeri del dossier di
+   un'idea sola (passo 6), la soglia usata (con `t_min`, `k` e `t_k` scritti) e a quali conti va. BTCUSDT porta la scritta «funding escluso», e i suoi valori al giorno non si
+   usano per dire a che conto va (il Lab conta solo i giorni lun-ven). Caricalo sulle cinque idee, poi chiudi.
+8. **Chi si chiude.** Il principale sotto i suoi minimi, e un controllo sotto la soglia alzata anche se il Lab lo
+   dà SOPRA: `$LAB uccidi <id>_<asset> --passo measure --motivo "<soglia usata e cosa manca>"`.
+9. **A `/lab`, S1 e OOS** vanno solo gli asset che Mario sceglie, tra quelli che passano la loro soglia,
+   dichiarati tutti insieme prima del primo OOS: `/lab nuova <id>_<asset>`.
 
 ## Il muro
 

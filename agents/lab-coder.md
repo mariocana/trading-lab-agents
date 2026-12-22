@@ -58,7 +58,7 @@ blocco, che il Lab legge:
 ```markdown
 ## Pre-registrazione
 - attesa: <il t e il WR che ti aspetti in IS, e perché>
-- costi: <commissione vera per contratto per lato (`backtest-engine/lab/slippage.py`); lo slippage non è nella commissione: lo aggiunge il Lab dal perimetro>
+- costi: <commissione vera per contratto per lato (la scheda del mercato: `python3 backtest-engine/asset.py`); lo slippage non è nella commissione: lo aggiunge il Lab dal perimetro>
 - micro: <quanti micro nel book di una prop, di solito 1>
 ```
 
@@ -117,12 +117,19 @@ xlsx da esportare, e cosa Mario deve guardare sul grafico. Nella checklist scriv
 automatici del judge: finestra degli orari d'ingresso come li scrive MultiCharts (chiusura della barra del fill),
 trade massimi al giorno, flat la sera sì/no, stop e target in punti.
 
+**Idea provata su tutti gli asset** (`<id>_es`, `_nq`, ...): SPEC, EasyLanguage e checklist si scrivono solo per
+l'asset che il desk ti passa. Il Python c'è già, generato da `genera.py` e registrato: non riscriverlo e non
+modificarlo a mano; controlla che faccia quello che dice la SPEC (se no, fermati e dillo al desk) e ricaricalo
+legato alla SPEC. I nomi della griglia sono quelli del suo `DEFAULT`. Per BTCUSDT chiedi al desk se serve la
+versione MultiCharts prima di scriverla.
+
 **Poi la stessa strategia in Python per il motore** (`backtest-engine/README.md`): `backtest-engine/strategie/<SLUG>.py`
 riga per riga dal tuo EasyLanguage, sul modello di `dpb.py` e `obo.py` (stato in variabili, `DEFAULT` con gli
 input con **valori fissi** (numeri scritti, niente calcoli né `**altro`: il Lab legge il `DEFAULT` senza
 eseguirlo, per la griglia), metodo `su_barra(ctx)`, ordini con `ctx.buy/sell_short/sell/buy_to_cover`, nomi dei segnali identici a
-quelli dell'EasyLanguage), e la riga in `backtest-engine/strategie/__init__.py` (simbolo, timeframe, punto 20,
-commissione vera per lato senza slippage (`COMMISSIONE_VERA_LATO` in `backtest-engine/lab/slippage.py`; CL 7,5), riscaldamento in giorni; `notte=True` per un orizzonte daily o swing, che tiene le posizioni oltre la sessione; `sessione=True` per barre contate dall'apertura della sessione, come le barre di sessione di MultiCharts). Le due versioni devono fare la stessa cosa: la replica in
+quelli dell'EasyLanguage), e la riga in `backtest-engine/strategie/__init__.py` (simbolo, timeframe; punto, tick e
+commissione per lato dalla scheda del mercato dell'idea, `python3 backtest-engine/asset.py`: commissione vera, senza
+slippage, e `comm_pct` per BTCUSDT; per un mercato senza scheda fermati e chiedi al desk; riscaldamento in giorni; `notte=True` per un orizzonte daily o swing, che tiene le posizioni oltre la sessione; `sessione=True` per barre contate dall'apertura della sessione, come le barre di sessione di MultiCharts). Le due versioni devono fare la stessa cosa: la replica in
 MultiCharts lo verifica trade per trade. Il Lab accetta solo import di calcolo (`datetime`, `math`, ...) e
 rifiuta `os`, `open`, attributi con `_` (tranne `self._x`): scrivi codice di calcolo e basta.
 

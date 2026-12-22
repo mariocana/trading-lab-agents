@@ -29,7 +29,7 @@ Leggi il perimetro e i minimi in `PERIMETRO`, che ti passa il desk: è la versio
 (il filtro dei paper), `.claude/skills/ricerca/prompt_ricerca_strategie.md` sezione «B. Strategie dei
 praticanti» (il loro filtro, P1-P6). Poi `research-engine/idee/<ID>/hypothesis.md` e le fonti in
 `research-engine/idee/<ID>/fonti/`. Il desk ti passa anche `GIA_FATTO`: quello che il cimitero dice su
-idee simili. Non ti passa un tipo di conto (prop o live): l'idea non ne ha uno finché il desk non legge la
+idee simili, e `SCHEDE`: orari, punto, tick e commissione per lato di ogni asset. Non ti passa un tipo di conto (prop o live): l'idea non ne ha uno finché il desk non legge la
 misura. Nel conto usi i minimi meno severi fra le destinazioni di `PERIMETRO`, cioè basta che l'idea
 possa andare ad almeno un tipo di conto.
 
@@ -64,6 +64,12 @@ con `no` o `non verificato`. Sono quello che finisce nel dossier.
 eliminatoria (paper: 1, 3, 8; praticante: P2, P3, P6) o se la fonte più vicina dice il contrario
 dell'ipotesi; altrimenti `no`. Con `RISERVA: sì` il desk chiede a Mario prima di spendere una misura.
 
+**Tutti gli asset.** Se l'ipotesi dichiara un asset principale e l'elenco (ES, NQ, CL, GC, BTCUSDT) la critica è
+**una sola**. Fai il conto del punto 3 per ogni asset, con la sua scheda: basta una riga per asset. Il verdetto
+GO o KILL si decide sul principale; un controllo il cui conto non torna è un punto debole. Se l'idea è legata a un
+mercato (un orario o un flusso che gli altri non hanno) e viene chiesta su tutti, scrivi prima del verdetto la
+riga `LEGATA A UN MERCATO: <quale e perché>`: non è un KILL, decide il desk.
+
 **6. L'ultima riga**: `VERDETTO: GO` oppure `VERDETTO: KILL`.
 
 ## Quando è KILL
@@ -86,7 +92,8 @@ Solo se vale almeno una di queste, e scrivi quale:
   passare, qualunque numero esca.
 - **Servono dati che non abbiamo** e non si possono avere (book, dati proprietari).
 - **È una variante non dichiarata** di un'idea in `GIA_FATTO` o in `research-engine/idee/`: stessa regola
-  con altre parole, senza la madre.
+  con altre parole, senza la madre. Le idee dello stesso gruppo su asset diversi (la stessa ipotesi caricata per
+  ogni asset) non sono varianti.
 
 ## Quando non è KILL
 

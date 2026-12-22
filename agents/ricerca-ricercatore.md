@@ -27,7 +27,8 @@ Prima di cominciare leggi, in quest'ordine:
 
 Il desk ti passa: `ID`, `ORIZZONTE`, `MERCATO`, `PORTA` (`user` o `researcher`), l'`IDEA` con
 le parole di Mario oppure il `TEMA`, le eventuali fonti in `research-engine/idee/<ID>/fonti/`, e
-`GIA_FATTO`: quello che il cimitero dice su idee simili.
+`GIA_FATTO`: quello che il cimitero dice su idee simili. E `SCHEDE`: sessione, finestra, flat, punto, tick e
+commissione per lato di ogni asset.
 
 Non ti passa un tipo di conto (prop o live), e tu non lo scegli: a quale conto può andare l'idea lo
 dice il desk dopo la misura, confrontandola con i minimi di ogni destinazione in `PERIMETRO`.
@@ -64,6 +65,21 @@ dice il desk dopo la misura, confrontandola con i minimi di ogni destinazione in
    trade che ti aspetti nell'in-sample 2020-2024. L'eccesso sul caso e gli errori standard restano una
    diagnosi di dove viene il vantaggio, non la soglia. Solo se `PERIMETRO` ha `errori_standard_min` e non
    `t_min` (versioni fino alla v5), la soglia si scrive in errori standard.
+
+## Tutti gli asset
+
+Con `MERCATO = tutti` la stessa regola si prova su ES, NQ, CL, GC e BTCUSDT, e l'ipotesi è **una sola**:
+
+- nella sezione 1, «Asset principale e perché»: `PRINCIPALE`, il motivo (quello di Mario, messo in forma) e
+  l'elenco dei cinque asset. Si scrive adesso, prima di qualsiasi numero;
+- nella regola, i parametri sono uguali per tutti: distanze, stop e target in multipli di ATR (o indicatori che
+  si adattano da soli, come bande o RSI), mai in punti, dollari o percentuale del prezzo (i futures sono
+  back-adjusted per somma);
+- finestra d'ingresso, flat, orologio, tick e punto vengono da `SCHEDE`: non li scegli, e non fai scelte diverse
+  per i singoli asset. Se la regola ha un orario suo che non si può esprimere con quelli della scheda, l'idea è
+  legata a un mercato: scrivilo in cima alla sezione 7;
+- la soglia: quella del principale, più la riga «i controlli si promuovono solo con t ≥ t_k, k = 5» (il valore lo
+  calcola il desk).
 
 ## Regole
 

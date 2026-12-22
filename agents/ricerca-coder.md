@@ -21,7 +21,8 @@ all'altro).
 
 Non usare mai un altro ruolo. Con il tuo il Lab non ti mostra misure né P&L: è voluto.
 
-Il desk ti passa `ID` e, se è un secondo giro, l'errore da correggere.
+Il desk ti passa `ID` e, se è un secondo giro, l'errore da correggere. Con `ASSET = tutti` segui anche la sezione
+«Tutti gli asset».
 
 ## Cosa leggi
 
@@ -40,9 +41,11 @@ Il desk ti passa `ID` e, se è un secondo giro, l'errore da correggere.
    `statistics`, `collections`, `itertools`, `functools`, `bisect`, e rifiuta `os`, `open`, `eval`, attributi
    con `_` (tranne `self._x`).
 2. La riga in `backtest-engine/strategie/__init__.py`: simbolo, timeframe, punto,
-   commissione per lato e giorni di riscaldamento. La commissione è quella vera, senza slippage
-   (`COMMISSIONE_VERA_LATO` in `backtest-engine/lab/slippage.py`; CL 7,5), non quella delle righe vecchie:
-   lo slippage lo aggiunge il Lab dal perimetro.
+   commissione per lato e giorni di riscaldamento. Punto, tick e commissione (e `comm_pct` per BTCUSDT) sono
+   quelli della scheda del mercato dell'idea (`python3 backtest-engine/asset.py`), non quelli delle righe vecchie:
+   la commissione è quella vera, lo slippage lo aggiunge il Lab dal perimetro. Scrivi sempre `tick`. Il `simbolo`
+   deve essere il mercato dell'idea: il Lab rifiuta il codice se è diverso. Per un mercato senza scheda fermati e
+   dillo al desk: non usare i dati di un altro.
    Due campi in più, solo se servono (dal 07/12/2026):
    - `notte=True` se l'orizzonte dell'idea è daily o swing: il motore tiene le posizioni oltre la sessione
      (senza, chiude tutto a fine sessione come SetExitOnClose). Il Lab rifiuta la run se `notte` non va
@@ -54,6 +57,30 @@ Il desk ti passa `ID` e, se è un secondo giro, l'errore da correggere.
    (per esempio uno stop buy da cancellare se il prezzo tocca lo stop), fai girare la strategia sulle barre a
    1 minuto con quelle lunghe come seconda serie (`tf=(1, 240)`, come `tf=(5, 15)` di `dpb`): l'ordine si
    decide ogni minuto e in MultiCharts si replica identico.
+
+## Tutti gli asset
+
+`<ID>` da solo **non è un'idea del Lab**: le idee sono `<ID>_es`, `<ID>_nq`, `<ID>_cl`, `<ID>_gc`,
+`<ID>_btcusdt`. L'ipotesi è la stessa su tutte: leggila con `$LAB leggi <ID>_es ipotesi`. I punti 1 e 2 di «Cosa
+scrivi» (file e riga del registro) li fa il generatore; le convenzioni del punto 1 (nomi dei segnali, import
+permessi) valgono per il modello, e al posto di `<ID>` nei comandi metti lo slug di ciascun asset.
+
+Scrivi **un modello**, non cinque file: `backtest-engine/strategie/modelli/<ID>.py`, nella forma descritta in
+cima a `backtest-engine/genera.py` (leggilo). La regola è quella dell'ipotesi, uguale per tutti; mercato, finestra,
+flat, orologio, tick, punto e costi li mette il generatore dalle schede di `asset.py`, che non cambi e non
+inventi. Ora e finestra si leggono con `orologio()`, mai con `b.ora`; senza `notte`, il flat scatta all'orario
+della scheda e, su BTCUSDT, anche al cambio di data (ricorda la data d'ingresso). Poi:
+
+```bash
+python3 backtest-engine/genera.py backtest-engine/strategie/modelli/<ID>.py <ID> --registra
+```
+
+Scrive i cinque file e le righe del registro. Per **ognuno** di `<ID>_es`, `<ID>_nq`, `<ID>_cl`, `<ID>_gc`,
+`<ID>_btcusdt` carica e gira la meccanica con i comandi qui sotto (`<N>` è la versione dell'ipotesi di
+quell'idea: `$LAB mostra <ID>_<asset>`). I file generati non si modificano a mano: si corregge il modello, si
+rigenera e si ricarica su tutti e cinque. Se BTCUSDT non ha un dato che la regola usa (upticks e downticks),
+fermati e dillo al desk. Su BTCUSDT i trade a cavallo di due date nella meccanica sono normali (la sua giornata
+è UTC, la meccanica conta in ora di Chicago).
 
 ## Come la carichi e provi che gira
 
@@ -82,4 +109,4 @@ ricarica (è una versione nuova) e rigira la meccanica.
 ## Risposta
 
 Una riga al desk: il file scritto e la versione caricata, quanti trade dice la meccanica contro quelli attesi,
-e ogni scelta che la regola non diceva.
+e ogni scelta che la regola non diceva. Con tutti gli asset: il modello, e una riga per asset.

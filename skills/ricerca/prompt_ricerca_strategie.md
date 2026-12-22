@@ -109,7 +109,7 @@ stringere il target di un trend following ne distrugge il meccanismo (lasciar co
 # COSTI E UNITA' DI RISCHIO
 
 Il costo di un trade e' commissione vera + slippage, due cose separate. La commissione vera per lato del
-contratto grande te la passa il desk come `COMMISSIONI`; lo slippage sono i tick per lato del perimetro
+contratto grande te la passa il desk in `SCHEDE` (una scheda per asset); lo slippage sono i tick per lato del perimetro
 in vigore, in `PERIMETRO`. Sui micro Lucid la commissione e' $0,50 per lato sugli indici e $0,80 su MGC, piu' lo
 slippage: il costo in proporzione e' piu' alto del grande, va rifatto il conto.
 

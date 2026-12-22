@@ -119,7 +119,10 @@ Per le strategie rilevanti `$LAB mostra <slug>` (e i numeri) prima di parlarne.
    --tutti` e `$LAB stato --idee --tutti`. Di' a Mario cosa c'è già:
    - **stesso meccanismo già morto** (anche su altro strumento o con altri parametri): com'è
      morto, con il numero e il documento. Ti fermi qui finché Mario non dice cosa cambia; se il
-     cambio è un parametro, è una **variante** della vecchia, non una nuova, e conta nel suo k.
+     cambio è un parametro, è una **variante** della vecchia, non una nuova, e conta nel suo k. Fanno eccezione le
+     idee dello stesso gruppo su asset diversi (`<id>_es`, `_nq`, ...: la stessa ipotesi, con asset principale ed
+     elenco dichiarati prima): tra loro non sono varianti. A `/lab` vanno solo gli asset che Mario ha scelto e che
+     passano la loro soglia, scritta nel dossier.
    - **già in coda o in corso**: dove sta, e niente doppioni.
    - **parenti** (stessa famiglia, stesso strumento, stessa fonte): cosa insegnano, in una riga.
    Se l'idea si ferma qui, `$LAB annota - "**Idea scartata: <idea>.** <perché, con il riferimento>"`. Chiarisci
