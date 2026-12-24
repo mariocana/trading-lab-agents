@@ -43,6 +43,10 @@ Passa loro anche `SCHEDE`, quello che stampa `python3 backtest-engine/asset.py`:
 finestra, flat, orologio, punto, tick, commissione per lato e micro. Lo slippage non è nella commissione, è nei
 tick del perimetro. Per un mercato senza scheda dillo a Mario: la commissione vera va presa dal listino, non da
 un altro mercato.
+Al critico passa anche `COSTI`, quello che stampa `$LAB costi` (con un'idea ad asset singolo `$LAB costi <mercato>`):
+per ogni asset il costo a giro di 1 contratto intero e di 1 micro, commissione più slippage del perimetro. È
+l'unico costo del critico, che non può leggere il codice: non ricavarlo e non correggerlo a mano. Dove dice
+«non disponibile» resta così.
 
 ## Le due porte
 
@@ -56,7 +60,7 @@ Le idee di Mario hanno la precedenza sul tetto mensile.
 
 Un'idea nasce senza tipo di conto. Ricercatore e critico non lo ricevono e non lo scelgono: scrivono
 la soglia e fanno il conto dei costi con i minimi meno severi fra le `destinazioni` del perimetro, cioè
-basta che l'idea possa andare ad almeno un conto. A loro passi `PERIMETRO` e `SCHEDE` (sopra), mai un tipo di conto.
+basta che l'idea possa andare ad almeno un conto. A loro passi `PERIMETRO` e `SCHEDE` (sopra), al critico anche `COSTI`, mai un tipo di conto.
 
 Sei tu, dopo la misura, a dire a quali conti può andare: confronti la misura con i minimi di **ogni**
 destinazione (`prop`: una eval o un conto funded; `live`: soldi propri, anche in demo) e lo scrivi nel
@@ -77,6 +81,7 @@ l'idea; SOPRA vuol dire «va almeno a un conto», e la voce `measure` dice quali
 | 2 | `ricerca-ricercatore` | ipotesi, meccanismo, chi perde, fonti con pagina, regola eseguibile, soglia | tu carichi `ipotesi` |
 | 3 | `ricerca-critico` | fonti riaperte, il filtro del tipo di fonte, conto dei costi | tu carichi `critica`: GO o KILL, e una riga `RISERVA` |
 | 4 | `ricerca-coder` | la regola come strategia del motore, caricata e controllata con la meccanica | il codice python, legato all'ipotesi |
+| 4b | tu | la meccanica del coder, letta (non rilanciata), e i trade contro il minimo | niente di nuovo |
 | 5 | tu | la misura sull'in-sample | la voce `measure`: SOPRA o SOTTO SOGLIA |
 | 6 | tu | il dossier | `dossier` |
 | 7 | **Mario** | decide se vale una SPEC | la stessa idea passa a `/lab` |
@@ -126,7 +131,8 @@ $LAB documento <id> ipotesi research-engine/idee/<id>/hypothesis.md      # dopo 
 $LAB documento <id> critica research-engine/idee/<id>/critique.md        # dopo il passo 3
 ```
 
-**Fermati dopo i passi 3, 5 e 6** e di' a Mario l'esito in parole semplici.
+**Fermati dopo i passi 3, 5 e 6** (e al 4b, se i trade del principale non bastano) e di' a Mario l'esito in
+parole semplici.
 
 - **Il critico uccide solo per ragioni dure**: fuori perimetro, regola non eseguibile, conto
   dei costi che non passa nemmeno nel caso favorevole, dati che non abbiamo, variante non
@@ -138,9 +144,10 @@ $LAB documento <id> critica research-engine/idee/<id>/critique.md        # dopo 
 - **KILL al passo 3** chiude l'idea: `$LAB uccidi <id> --passo critic --motivo "<la ragione del critico>"`.
   Se Mario non è d'accordo, la strada è un'idea nuova con `--madre`, mai un secondo giro.
 - **Il passo 4** lo fa il coder, che carica il codice nel Lab legato all'ipotesi e ne controlla la meccanica.
-  Poi controllala tu, prima di misurare: `$LAB run <id> meccanica --attendi` (il numero di trade contro
-  quello atteso dall'ipotesi, giorni e orari; `--giorno AAAA-MM-GG` per un giorno che non torna). Se non torna,
-  rimanda al coder l'errore, senza numeri di performance (non ne hai ancora visti).
+  Poi controllala tu, prima di misurare, **leggendo la sua run: non rilanciarla** («Una meccanica sola», sotto).
+  Guarda il numero di trade contro quello atteso dall'ipotesi, giorni e orari; `--giorno AAAA-MM-GG` per un giorno
+  che non torna. Se non torna, rimanda al coder l'errore, senza numeri di performance (non ne hai ancora visti).
+  Quando la meccanica torna, «Trade contro il minimo» (sotto) prima di qualsiasi misura.
 - **Il passo 4 non è un giudizio.** Se la regola è ambigua il coder si ferma: torna al
   ricercatore solo per chiarire quello che c'era già scritto. Una regola cambiata è un'idea nuova.
 - **Il passo 5**: `$LAB run <id> misura --attendi`. Il Lab gira la misura sul periodo del perimetro, conta lo
@@ -173,12 +180,47 @@ $LAB documento <id> critica research-engine/idee/<id>/critique.md        # dopo 
 Annota quello che non ha un comando (una domanda a Mario e la risposta, una scelta): `$LAB annota <id> "<testo>"`.
 Il diario passa sempre da `annota`, mai da `documento <id> nota`.
 
+## Una meccanica sola
+
+La meccanica si gira **una volta per asset e per versione di codice**: la lancia il coder, chi viene dopo legge.
+
+```bash
+$LAB run-elenco <id>        # le run dell'idea e la versione di codice python in vigore
+$LAB run-leggi <run>        # la meccanica per intero
+```
+
+Vale la run `meccanica` `fatta`, sulla versione di codice in vigore, senza «solo il giorno» né parametri, e sul
+periodo di misura del perimetro. Controlla queste cose nell'elenco, non nel riassunto del coder. Solo se una run
+così non c'è (mai girata o finita in errore; una «in coda» o «in corso» si aspetta con
+`$LAB run-leggi <run> --attendi`) lanciala tu, una: `$LAB run <id> meccanica --attendi`. Un codice
+ricaricato è una versione nuova, e la meccanica della vecchia non vale più: la rifà il coder, e si rifà il confronto con il minimo. Il `--giorno` su una
+data che non torna è un'altra cosa, e si può sempre fare. La meccanica non occupa posti nel tetto mensile (contano
+solo le idee misurate) e gira sullo stesso periodo della misura: il suo numero di trade è quello che avrà la
+misura.
+
+## Trade contro il minimo (prima di ogni misura)
+
+Un posto nel tetto non si spende su un campione che non può passare. Con la meccanica controllata, e **prima della
+prima misura**, leggi da `$LAB impostazione perimetro` il `trade_min` di ogni destinazione e prendi il più basso
+(se una destinazione non ne ha, il controllo non ferma niente). Confronta i trade di ogni asset: è sotto chi ne ha
+meno del minimo.
+
+- **Il principale sotto** (con un asset solo, quell'asset): fermati. Nessuna misura, nemmeno sui controlli. Mostra a
+  Mario la tabella dei soli conteggi (asset, ruolo, trade, minimo) e chiedigli cosa fare: chiudere (`$LAB uccidi
+  <id>_<asset> --passo user --motivo "<trade e minimo>"` su ogni idea del gruppo; con un asset solo l'idea è
+  `<id>`), lasciare le idee aperte, o misurare lo stesso sapendo che il principale non può passare. Decide lui.
+- **Sotto solo dei controlli**: di' a Mario quali, con la stessa tabella, e vai avanti senza aspettare. L'elenco
+  dichiarato e `k` non cambiano: si misurano tutti e cinque.
+
+Non proporre di cambiare parametri, finestra o regola per arrivare al minimo, e non chiederlo al coder: sarebbe
+un'idea nuova.
+
 ## Tutti gli asset (dal 22/12/2026)
 
 La stessa regola provata su ES, NQ, CL, GC e BTCUSDT: cinque idee nel Lab (`<id>_es`, `<id>_nq`, `<id>_cl`,
 `<id>_gc`, `<id>_btcusdt`), una sola ipotesi e una sola critica. Il Lab non sa ancora che sono sorelle: **queste
 regole le applichi tu**. `<id>` da solo è il nome della cartella e del gruppo, non un'idea: dove il resto della
-pagina scrive `<id>` in un comando `$LAB` (documento, uccidi, annota, run) qui ci va lo slug di un asset (fino alla
+pagina scrive `<id>` in un comando `$LAB` (documento, uccidi, annota, run, run-elenco) qui ci va lo slug di un asset (fino alla
 critica, quello del principale).
 
 1. **Prima di cominciare.** Chiedi a Mario l'asset principale e perché (BTCUSDT mai: è solo un controllo, finché
@@ -192,8 +234,9 @@ critica, quello del principale).
    qualunque altra (gli altri asset non nascono). Con GO (e, se c'è `RISERVA: sì`, dopo il sì di Mario) crea le altre quattro, **senza `--madre`**
    (non sono varianti), e carica su ciascuna la stessa ipotesi e poi la stessa critica.
 4. **Codice.** Al coder passa `ID = <id>` e `ASSET = tutti`: scrive un modello, genera i cinque file, li carica e
-   gira la meccanica su tutti. Controllala tu sui cinque, prima di misurarne anche uno.
-5. **Misura.** Di nuovo `$LAB tetto`: cinque posti liberi, altrimenti non ne misurare nessuno. Poi
+   gira la meccanica su tutti. Controllala tu sui cinque leggendo le sue run («Una meccanica sola»), prima di
+   misurarne anche uno; poi «Trade contro il minimo».
+5. **Misura.** Solo se il principale ha i trade (o Mario ha detto di misurare lo stesso). Di nuovo `$LAB tetto`: cinque posti liberi, altrimenti non ne misurare nessuno. Poi
    `$LAB run <id>_<asset> misura --attendi` per tutti e cinque, il principale per primo, anche se va male. Non
    uccidere nessuna idea finché non sono finite tutte e cinque. Una misura che si ferma (meno di due trade, o
    senza un vinto e un perso) è «non misurabile» e resta una riga della tabella.

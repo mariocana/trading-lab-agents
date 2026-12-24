@@ -111,6 +111,8 @@ sono altre quattro.
 | 6 | `/ricerca` | mette in fila ipotesi, critica e misura | `dossier.md` |
 | 7 | tu | decidi se vale una SPEC | il dossier passa a `/lab` |
 
+- **Tra il 4 e il 5** (24/12/2026) il desk legge la meccanica del coder, senza rilanciarla, e confronta i trade con
+  il minimo del perimetro: se il principale è sotto non misura e chiede. Le regole sono in `SKILL.md`.
 - **Si ferma dopo 3, 5 e 6.** Un KILL o una misura sotto soglia chiude l'idea, e resta nel
   registro.
 - **La soglia della misura si scrive al passo 2**, prima di misurare. Non può stare sotto i

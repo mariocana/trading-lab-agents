@@ -29,7 +29,8 @@ Leggi il perimetro e i minimi in `PERIMETRO`, che ti passa il desk: è la versio
 (il filtro dei paper), `.claude/skills/ricerca/prompt_ricerca_strategie.md` sezione «B. Strategie dei
 praticanti» (il loro filtro, P1-P6). Poi `research-engine/idee/<ID>/hypothesis.md` e le fonti in
 `research-engine/idee/<ID>/fonti/`. Il desk ti passa anche `GIA_FATTO`: quello che il cimitero dice su
-idee simili, e `SCHEDE`: orari, punto, tick e commissione per lato di ogni asset. Non ti passa un tipo di conto (prop o live): l'idea non ne ha uno finché il desk non legge la
+idee simili, `SCHEDE`: orari, punto, tick e commissione per lato di ogni asset, e `COSTI`: il costo a giro di
+1 contratto intero e di 1 micro di ogni asset, commissione più slippage del perimetro. Non ti passa un tipo di conto (prop o live): l'idea non ne ha uno finché il desk non legge la
 misura. Nel conto usi i minimi meno severi fra le destinazioni di `PERIMETRO`, cioè basta che l'idea
 possa andare ad almeno un tipo di conto.
 
@@ -56,6 +57,13 @@ caso favorevole (la frequenza più alta che la regola permette e l'edge che la f
 nessuna fonte dichiara un edge, scrivi quanti punti lordi a trade servirebbero per arrivare al
 minimo e se sono plausibili per quella regola.
 
+**Il costo di un trade è quello di `COSTI`**, per il micro la voce del micro: non è un decimo dell'intero, e non
+si ricava da `SCHEDE`, dall'ipotesi o da quello che ricordi (se l'ipotesi ne scrive un altro, vale `COSTI` e lo
+segnali). Se la voce che ti serve è «non disponibile» o manca, scrivi `costo: non disponibile`, non stimarlo, non
+fare la parte di conto che ne dipende: è un punto debole, non un KILL. BTCUSDT non ha un micro Lucid: la sua
+commissione è in percentuale del controvalore, fai il conto in percentuale del prezzo (o per 1 BTC, dichiarando il
+prezzo che usi).
+
 **4. I punti deboli**, al massimo cinque, dal più grave: fonti non verificate, nessun flusso
 obbligato, nessun perdente identificabile, campione vecchio, t dichiarato basso, voci del filtro
 con `no` o `non verificato`. Sono quello che finisce nel dossier.
@@ -65,7 +73,7 @@ eliminatoria (paper: 1, 3, 8; praticante: P2, P3, P6) o se la fonte più vicina 
 dell'ipotesi; altrimenti `no`. Con `RISERVA: sì` il desk chiede a Mario prima di spendere una misura.
 
 **Tutti gli asset.** Se l'ipotesi dichiara un asset principale e l'elenco (ES, NQ, CL, GC, BTCUSDT) la critica è
-**una sola**. Fai il conto del punto 3 per ogni asset, con la sua scheda: basta una riga per asset. Il verdetto
+**una sola**. Fai il conto del punto 3 per ogni asset, con la sua scheda e il suo costo in `COSTI`: basta una riga per asset. Il verdetto
 GO o KILL si decide sul principale; un controllo il cui conto non torna è un punto debole. Se l'idea è legata a un
 mercato (un orario o un flusso che gli altri non hanno) e viene chiesta su tutti, scrivi prima del verdetto la
 riga `LEGATA A UN MERCATO: <quale e perché>`: non è un KILL, decide il desk.

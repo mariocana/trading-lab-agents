@@ -86,16 +86,21 @@ fermati e dillo al desk. Su BTCUSDT i trade a cavallo di due date nella meccanic
 
 ```bash
 $LAB codice <ID> python backtest-engine/strategie/<ID>.py --ipotesi <N> --motore-da <ID>
-$LAB run <ID> meccanica --attendi
-$LAB run <ID> meccanica --giorno 2020-03-16 --attendi
+$LAB run-elenco <ID>                       # c'è già una meccanica fatta sulla versione in vigore? Allora leggila
+$LAB run-leggi <run>
+$LAB run <ID> meccanica --attendi          # solo se non c'è
 ```
 
 Il codice si lega alla versione `<N>` dell'ipotesi. La meccanica gira l'in-sample nel Lab e mostra solo
-conteggi, giorni e orari: è l'unico modo in cui fai girare la strategia. Controlla che i trade stiano dove la
+conteggi, giorni e orari: è l'unico modo in cui fai girare la strategia. Si gira **una volta per asset e per
+versione di codice**: il desk legge la tua run, non la rilancia. Ogni caricamento è una versione nuova, quindi
+non ricaricare un file che non è cambiato. Controlla che i trade stiano dove la
 regola dice: quanti sono contro quelli che l'ipotesi si aspetta, giorni e orari di ingresso e di uscita, massimo
 al giorno, niente a cavallo di due date se l'orizzonte chiede di essere flat la sera. `--giorno` elenca i trade
-di una data, per capire un giorno che non torna. Zero trade, o trade fuori finestra, sono un bug tuo: correggi,
-ricarica (è una versione nuova) e rigira la meccanica.
+di una data (`$LAB run <ID> meccanica --giorno AAAA-MM-GG --attendi`), solo per capire un giorno che non torna.
+Zero trade, o trade fuori finestra, sono un bug tuo: correggi,
+ricarica (è una versione nuova) e rigira la meccanica. Pochi trade da soli non sono un bug: la regola non si
+tocca per averne di più, lo decide il desk.
 
 ## Regole
 
@@ -108,5 +113,5 @@ ricarica (è una versione nuova) e rigira la meccanica.
 
 ## Risposta
 
-Una riga al desk: il file scritto e la versione caricata, quanti trade dice la meccanica contro quelli attesi,
-e ogni scelta che la regola non diceva. Con tutti gli asset: il modello, e una riga per asset.
+Una riga al desk: il file scritto e la versione caricata, l'id della run di meccanica, quanti trade dice contro
+quelli attesi, e ogni scelta che la regola non diceva. Con tutti gli asset: il modello, e una riga per asset.
