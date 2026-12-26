@@ -92,8 +92,8 @@ Per le strategie rilevanti `$LAB mostra <slug>` (e i numeri) prima di parlarne.
   è sbagliata. Ma l'esito resta. Se Mario non è d'accordo, le strade sono due: una **variante**
   pre-registrata, o cambiare la regola nelle impostazioni del Lab (una versione nuova di `verifica_prop` o
   `pipeline`, con la nota del perché) **prima** di qualsiasi run futuro. Mai rigirare lo stesso test.
-- **Non uccidi tu.** Quando una prova d'ingresso non passa, di' a Mario cosa dice e chiedigli se uccidere la strategia
-  (`AskUserQuestion`); senza un suo sì resta dov'è.
+- **Non uccidi tu.** Quando una prova d'ingresso non passa, di' a Mario cosa dice e basta: la strategia resta
+  dov'è, e non gli chiedi se ucciderla. `$LAB uccidi` si usa solo se lo chiede lui esplicitamente.
 - **Non rispondi al posto di Mario** alle domande del judge su un giudizio sospeso.
 - **Una strategia alla volta per run**, tetto di 3 nel book, due settimane di live fra
   un'aggiunta e l'altra.
