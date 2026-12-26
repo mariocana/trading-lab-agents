@@ -54,15 +54,15 @@ flowchart TB
     end
 
     QL[("datalake<br/>dati per ricerca, misura e motore")]
-    REG[("registro delle idee<br/>ogni idea, viva o morta")]
+    REG[("registro delle idee<br/>ogni idea, anche le ferme")]
     CIM(["cimitero"])
 
     TU --> R
     TEMA --> R
     D --> S
     F6 --> MC
-    C -. "KILL" .-> CIM
-    M -. "sotto soglia" .-> CIM
+    C -. "KILL: si ferma" .-> REG
+    M -. "sotto soglia: si ferma" .-> REG
     F14 -. "fallisce" .-> CIM
     QL -.-> R
     QL -.-> M
@@ -109,12 +109,12 @@ sono altre quattro.
 | 4 | `ricerca-coder` | scrive la regola come strategia Python del motore, senza vedere numeri | `backtest-engine/strategie/<id>.py` |
 | 5 | codice | la misura sull'in-sample, contata nel registro | `misura.json`, SOPRA o SOTTO SOGLIA |
 | 6 | `/ricerca` | mette in fila ipotesi, critica e misura | `dossier.md` |
-| 7 | tu | decidi se vale una SPEC | il dossier passa a `/lab` |
+| 7 | tu | se l'idea passa, decidi se vale una SPEC | il dossier passa a `/lab` |
 
 - **Tra il 4 e il 5** (24/12/2026) il desk legge la meccanica del coder, senza rilanciarla, e confronta i trade con
-  il minimo del perimetro: se il principale è sotto non misura e chiede. Le regole sono in `SKILL.md`.
-- **Si ferma dopo 3, 5 e 6.** Un KILL o una misura sotto soglia chiude l'idea, e resta nel
-  registro.
+  il minimo del perimetro: se il principale è sotto non misura e si ferma. Le regole sono in `SKILL.md`.
+- **Si ferma dopo 3, 5 e 6.** Un KILL o una misura sotto soglia ferma l'idea, che resta nel
+  registro com'è: il desk non la uccide e non la chiude, e non chiede a Mario se farlo.
 - **La soglia della misura si scrive al passo 2**, prima di misurare. Non può stare sotto i
   minimi del perimetro; può essere più severa.
 - **Il passo 4 è il costo che il primo disegno non contava.** La misura parte dai trade del
@@ -208,12 +208,12 @@ Sono nati da due errori del giro di Monday Long.
 Dal passo 2 in poi il percorso è identico.
 
 - **Anche la tua idea passa dal critico e dalla misura.** Il critico non sa chi l'ha proposta.
-- **Ogni idea entra nel registro appena nasce**, anche se muore dopo cinque minuti.
+- **Ogni idea entra nel registro appena nasce**, anche se si ferma dopo cinque minuti.
 - **Il tetto mensile vale sulla somma** delle due porte.
 - **Precedenza alle tue.** L'unica strategia viva su diciotto viene dai praticanti, e dalle nove
   ricerche automatiche nessuna. La ricerca libera serve soprattutto sullo spazio che la pipeline
   live apre: giornaliero e swing.
-- **Una terza porta resta chiusa: la variante di un'idea morta.** È un'idea nuova, con il
+- **Una terza porta resta chiusa: la variante di un'idea ferma.** È un'idea nuova, con il
   riferimento alla madre nel registro, e conta nel totale.
 
 ## Come si avvia un'idea
@@ -334,7 +334,7 @@ contare nel totale idee già guardate. Cartelle in `research-engine/idee/prova_*
 | VWAP Fade | morta alla misura | **KILL**: nessuna fonte misura il fade, l'unica evidenza recente va al contrario | **sotto soglia**: eccesso −3,10 pp, −5,1 errori standard | la misura a primo tocco su NQ dava −1,67 pp: stesso segno |
 | DriftPullback | **viva** | **KILL**: fonti non apribili, nessun flusso obbligato, nessuno che perde | **sopra soglia**: +2,62 pp, 3,18 errori standard, $15,05 al giorno | la SPEC: +2,6 pp, t 3,01 |
 
-La misura è stata lanciata anche dopo un KILL, come diagnosi: nel flusso vero un KILL chiude l'idea.
+La misura è stata lanciata anche dopo un KILL, come diagnosi: nel flusso vero un KILL ferma l'idea.
 
 **Cosa ha funzionato.**
 

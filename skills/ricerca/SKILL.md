@@ -70,8 +70,8 @@ della media per trade (`t_min`), con `trade_min` trade e il t senza il miglior 1
 l'evento `measure` ha `sopra_per` e `mancati_per_destinazione`.
 
 Neanche il Lab vuole una destinazione (dal 07/12/2026): l'idea si registra senza, e la misura si legge
-contro i minimi di ogni destinazione. SOTTO SOGLIA vuol dire «sotto i minimi di ogni conto» e chiude
-l'idea; SOPRA vuol dire «va almeno a un conto», e la voce `measure` dice quali (`sopra_per`).
+contro i minimi di ogni destinazione. SOTTO SOGLIA vuol dire «sotto i minimi di ogni conto» e l'idea
+si ferma lì; SOPRA vuol dire «va almeno a un conto», e la voce `measure` dice quali (`sopra_per`).
 
 ## Il percorso
 
@@ -84,7 +84,7 @@ l'idea; SOPRA vuol dire «va almeno a un conto», e la voce `measure` dice quali
 | 4b | tu | la meccanica del coder, letta (non rilanciata), e i trade contro il minimo | niente di nuovo |
 | 5 | tu | la misura sull'in-sample | la voce `measure`: SOPRA o SOTTO SOGLIA |
 | 6 | tu | il dossier | `dossier` |
-| 7 | **Mario** | decide se vale una SPEC | la stessa idea passa a `/lab` |
+| 7 | **Mario** | se l'idea passa, decide se vale una SPEC | la stessa idea passa a `/lab` |
 
 ```bash
 $LAB idea <id> --titolo "<titolo>" --porta user|researcher --orizzonte <orizzonte> --mercato <mercato> [--madre <id madre>]
@@ -132,16 +132,17 @@ $LAB documento <id> critica research-engine/idee/<id>/critique.md        # dopo 
 ```
 
 **Fermati dopo i passi 3, 5 e 6** (e al 4b, se i trade del principale non bastano) e di' a Mario l'esito in
-parole semplici.
+parole semplici. Se non passa niente (SOTTO SOGLIA, con tutti gli asset a gruppo finito), al 5 non fermarti:
+scrivi il dossier e di' l'esito una volta sola.
 
-- **Il critico uccide solo per ragioni dure**: fuori perimetro, regola non eseguibile, conto
+- **Il critico dà KILL solo per ragioni dure**: fuori perimetro, regola non eseguibile, conto
   dei costi che non passa nemmeno nel caso favorevole, dati che non abbiamo, variante non
   dichiarata. Fonti deboli, nessun flusso obbligato e nessuno che perde sono punti deboli, non
   un KILL: se trovi un KILL motivato così, rimandalo al critico.
 - **GO con `RISERVA: sì`**: manca una voce che il filtro chiama eliminatoria. Fermati e chiedi a
   Mario se vuole spendere una misura (conta nel tetto mensile e nel totale delle idee). Se dice
-  no: `$LAB uccidi <id> --passo user --motivo "<la riserva>"`.
-- **KILL al passo 3** chiude l'idea: `$LAB uccidi <id> --passo critic --motivo "<la ragione del critico>"`.
+  no, l'idea resta dov'è; `annota` la risposta.
+- **KILL al passo 3** ferma l'idea: il verdetto resta nella critica caricata, non si scrive codice e non si misura.
   Se Mario non è d'accordo, la strada è un'idea nuova con `--madre`, mai un secondo giro.
 - **Il passo 4** lo fa il coder, che carica il codice nel Lab legato all'ipotesi e ne controlla la meccanica.
   Poi controllala tu, prima di misurare, **leggendo la sua run: non rilanciarla** («Una meccanica sola», sotto).
@@ -156,8 +157,9 @@ parole semplici.
   guardare. Poi confronta tu la misura con i minimi di ogni destinazione del
   perimetro, per sapere a quali conti può andare, e con la soglia che il ricercatore ha scritto nell'ipotesi,
   se era più severa. Se rifiuta per il tetto mensile, l'idea aspetta: non si misura in altro modo.
-- **SOTTO SOGLIA chiude l'idea** (con tutti gli asset solo a gruppo finito, e per i controlli conta la soglia
-  alzata: punti 5-8 di «Tutti gli asset»): `$LAB uccidi <id> --passo measure --motivo "<i minimi mancati>"`.
+- **SOTTO SOGLIA**: scrivi il dossier, di' l'esito a Mario e il lavoro è finito. Con tutti gli asset questo vale
+  solo a gruppo finito e se non passa nessun asset; per i controlli conta la soglia alzata (punti 5-8 di «Tutti gli
+  asset»). Se un controllo la passa, per quello resta il passo 7, anche con il principale sotto.
   Non rimandare i numeri al ricercatore o al coder, e non proporre di cambiare un parametro.
 - **Il passo 6**: il dossier mette in fila, senza riscriverli, l'ipotesi, la critica e la misura (t, trade,
   t senza il miglior 1% e quanto del netto fanno quei trade, eccesso, errori standard, trade al giorno, dollari
@@ -173,9 +175,10 @@ parole semplici.
   EOF
   ```
 
-- **Il passo 7 è di Mario.** Se dice sì, digli di aprire `/lab nuova <id>`: l'idea, la strategia del motore e
-  il dossier sono già nel Lab con lo stesso nome, e `lab-coder` parte da lì. Se dice no:
-  `$LAB uccidi <id> --passo user --motivo "<perché>"`.
+- **Il passo 7 è di Mario, e c'è solo per un'idea che passa** (per un controllo conta la soglia alzata, non
+  `sopra_per`). Chiedigli se portarla in `/lab`. Se dice sì, digli di
+  aprire `/lab nuova <id>`: l'idea, la strategia del motore e il dossier sono già nel Lab con lo stesso nome, e
+  `lab-coder` parte da lì. Se dice no, l'idea resta dov'è; `annota` la risposta.
 
 Annota quello che non ha un comando (una domanda a Mario e la risposta, una scelta): `$LAB annota <id> "<testo>"`.
 Il diario passa sempre da `annota`, mai da `documento <id> nota`.
@@ -206,9 +209,8 @@ prima misura**, leggi da `$LAB impostazione perimetro` il `trade_min` di ogni de
 meno del minimo.
 
 - **Il principale sotto** (con un asset solo, quell'asset): fermati. Nessuna misura, nemmeno sui controlli. Mostra a
-  Mario la tabella dei soli conteggi (asset, ruolo, trade, minimo) e chiedigli cosa fare: chiudere (`$LAB uccidi
-  <id>_<asset> --passo user --motivo "<trade e minimo>"` su ogni idea del gruppo; con un asset solo l'idea è
-  `<id>`), lasciare le idee aperte, o misurare lo stesso sapendo che il principale non può passare. Decide lui.
+  Mario la tabella dei soli conteggi (asset, ruolo, trade, minimo) e il lavoro finisce lì. Si misura lo stesso solo
+  se lo chiede Mario di sua iniziativa.
 - **Sotto solo dei controlli**: di' a Mario quali, con la stessa tabella, e vai avanti senza aspettare. L'elenco
   dichiarato e `k` non cambiano: si misurano tutti e cinque.
 
@@ -220,7 +222,7 @@ un'idea nuova.
 La stessa regola provata su ES, NQ, CL, GC e BTCUSDT: cinque idee nel Lab (`<id>_es`, `<id>_nq`, `<id>_cl`,
 `<id>_gc`, `<id>_btcusdt`), una sola ipotesi e una sola critica. Il Lab non sa ancora che sono sorelle: **queste
 regole le applichi tu**. `<id>` da solo è il nome della cartella e del gruppo, non un'idea: dove il resto della
-pagina scrive `<id>` in un comando `$LAB` (documento, uccidi, annota, run, run-elenco) qui ci va lo slug di un asset (fino alla
+pagina scrive `<id>` in un comando `$LAB` (documento, leggi, mostra, annota, run, run-elenco) qui ci va lo slug di un asset (fino alla
 critica, quello del principale).
 
 1. **Prima di cominciare.** Chiedi a Mario l'asset principale e perché (BTCUSDT mai: è solo un controllo, finché
@@ -229,16 +231,16 @@ critica, quello del principale).
 2. **Idea e ipotesi.** Crea per ora solo l'idea del principale, `<id>_<principale>`. La cartella di lavoro è una,
    `research-engine/idee/<id>/`. Al ricercatore passa `ID = <id>`, `MERCATO = tutti`, `PRINCIPALE` e il
    `MOTIVO` di Mario. Carica l'ipotesi sull'idea del principale, poi la critica.
-3. **Dopo la critica.** KILL: si uccide quell'idea e le altre non nascono. Se il critico segnala che l'idea è
+3. **Dopo la critica.** KILL: l'idea del principale si ferma lì e le altre non nascono. Se il critico segnala che l'idea è
    legata a un mercato, di' a Mario che resta ad asset singolo e vai avanti con l'idea del principale come con
    qualunque altra (gli altri asset non nascono). Con GO (e, se c'è `RISERVA: sì`, dopo il sì di Mario) crea le altre quattro, **senza `--madre`**
    (non sono varianti), e carica su ciascuna la stessa ipotesi e poi la stessa critica.
 4. **Codice.** Al coder passa `ID = <id>` e `ASSET = tutti`: scrive un modello, genera i cinque file, li carica e
    gira la meccanica su tutti. Controllala tu sui cinque leggendo le sue run («Una meccanica sola»), prima di
    misurarne anche uno; poi «Trade contro il minimo».
-5. **Misura.** Solo se il principale ha i trade (o Mario ha detto di misurare lo stesso). Di nuovo `$LAB tetto`: cinque posti liberi, altrimenti non ne misurare nessuno. Poi
-   `$LAB run <id>_<asset> misura --attendi` per tutti e cinque, il principale per primo, anche se va male. Non
-   uccidere nessuna idea finché non sono finite tutte e cinque. Una misura che si ferma (meno di due trade, o
+5. **Misura.** Solo se il principale ha i trade (o Mario ha chiesto di sua iniziativa di misurare lo stesso). Di nuovo `$LAB tetto`: cinque posti liberi, altrimenti non ne misurare nessuno. Poi
+   `$LAB run <id>_<asset> misura --attendi` per tutti e cinque, il principale per primo, anche se va male. L'esito
+   si dà solo quando sono finite tutte e cinque. Una misura che si ferma (meno di due trade, o
    senza un vinto e un perso) è «non misurabile» e resta una riga della tabella.
 6. **Le soglie.** `k` è il numero di asset dichiarati nell'ipotesi (cinque), anche quelli falliti o non
    misurabili. Il principale si legge con i minimi del perimetro come sono. Ogni altro asset (controllo) si
@@ -247,13 +249,13 @@ critica, quello del principale).
    `python3 -c "from statistics import NormalDist as N; n=N(); T,k=<t_min>,<k>; print(round(n.inv_cdf(1-(1-n.cdf(T))/k),2))"`
    Il `sopra_per` del Lab usa la soglia normale: su un controllo non basta. Gli altri minimi (trade, t senza i
    migliori, dollari al giorno) restano quelli, per ogni asset. I controlli che falliscono sono un avviso da
-   scrivere: non uccidono l'idea del principale.
+   scrivere: non cambiano l'esito del principale.
 7. **Dossier.** Uno solo, con i cinque risultati tutti insieme: principale in testa, poi ES, NQ, CL, GC, BTCUSDT
    nell'ordine fisso (mai ordinati per risultato), e per ogni riga ruolo, stato, gli stessi numeri del dossier di
    un'idea sola (passo 6), la soglia usata (con `t_min`, `k` e `t_k` scritti) e a quali conti va. BTCUSDT porta la scritta «funding escluso», e i suoi valori al giorno non si
-   usano per dire a che conto va (il Lab conta solo i giorni lun-ven). Caricalo sulle cinque idee, poi chiudi.
-8. **Chi si chiude.** Il principale sotto i suoi minimi, e un controllo sotto la soglia alzata anche se il Lab lo
-   dà SOPRA: `$LAB uccidi <id>_<asset> --passo measure --motivo "<soglia usata e cosa manca>"`.
+   usano per dire a che conto va (il Lab conta solo i giorni lun-ven). Caricalo sulle cinque idee.
+8. **Chi non passa.** Il principale sotto i suoi minimi, e un controllo sotto la soglia alzata anche se il Lab lo
+   dà SOPRA: nel dossier sono sotto soglia.
 9. **A `/lab`, S1 e OOS** vanno solo gli asset che Mario sceglie, tra quelli che passano la loro soglia,
    dichiarati tutti insieme prima del primo OOS: `/lab nuova <id>_<asset>`.
 
@@ -273,11 +275,21 @@ Tu la misura la vedi, e per questo non scrivi ipotesi né regole.
 |---|---|
 | `nuova <idea, paper o strategia>` | porta `user`, dal passo 1 |
 | `tema <tema>` | porta `researcher`: chiedi al ricercatore un'ipotesi sul tema. Ricerca libera se il tema è vuoto |
-| `stato` | `$LAB stato --idee`, e per ogni idea aperta il prossimo passo; `$LAB mostra <id>` per il dettaglio. Le idee passate a `/lab` (con la SPEC) sono strategie: `$LAB stato` |
+| `stato` | `$LAB stato --idee`, e per ogni idea aperta il prossimo passo (le ferme, sotto); `$LAB mostra <id>` per il dettaglio. Le idee passate a `/lab` (con la SPEC) sono strategie: `$LAB stato` |
 | `perimetro` | `$LAB impostazione perimetro` a Mario; se vuole cambiarlo, lo cambia lui (scheda Lab, Impostazioni) |
+
+**Le idee ferme in `stato`.** Sotto soglia, KILL, trade del principale sotto il minimo (con tutti gli asset si
+ferma il gruppo), o un no di Mario alla riserva o al passo 7: restano fra le aperte del Lab e il prossimo passo è
+«nessuno». Riassumile in una riga, senza elencarle una per una. L'elenco non dice come è finita: leggilo con
+`$LAB leggi <id> critica` (GO o KILL), `$LAB leggi <id> dossier` (l'esito della misura, con la soglia alzata per i
+controlli), `$LAB run-elenco <id>` (i trade) e `$LAB mostra <id>` (le note).
 
 ## Cosa non fai
 
+- **Non uccidi e non chiudi idee, e non chiedi a Mario se farlo.** Un'idea senza edge non si usa e resta dov'è.
+  `$LAB uccidi` si usa solo se Mario lo chiede esplicitamente.
+- Il Lab non blocca un'idea ferma, il divieto lo tieni tu: dopo un KILL o una misura non si ricarica l'ipotesi,
+  non si cambiano codice o parametri e non si rimisura. Un nuovo tentativo è un'idea nuova con `--madre`.
 - Non lanci `/lab`, i giudizi, né run `s1`, `is` o `oos`: solo `meccanica` e `misura`.
 - Non usi dati dal 2025 in poi.
 - Non scrivi nel registro su file, e non cambi il perimetro.
