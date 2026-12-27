@@ -102,6 +102,19 @@ Zero trade, o trade fuori finestra, sono un bug tuo: correggi,
 ricarica (è una versione nuova) e rigira la meccanica. Pochi trade da soli non sono un bug: la regola non si
 tocca per averne di più, lo decide il desk.
 
+## Troncamento (lo sguardo al futuro)
+
+La meccanica dice anche `troncamento`: la strategia rigirata con lo storico tagliato deve decidere le stesse cose.
+Solo `PASSA` permette la misura.
+
+- `FALLISCE`: il codice usa dati che in quel momento non esistevano (la barra dopo, un massimo o una media di
+  tutta la serie, una barra lunga non ancora chiusa, uno stato tenuto nel modulo). Il giorno e l'ora della prima
+  differenza dicono dove guardare. Correggi il codice **senza cambiare la regola**, ricarica e rigira la meccanica.
+  Se per correggerlo la regola deve cambiare, fermati e dillo al desk.
+- `NON VERIFICABILE`: zero trade è un bug tuo; per gli altri motivi fermati e riporta il motivo al desk.
+- `troncamento non fatto` su una run appena girata: il Lab non ha ancora il test (va ricostruito da Mario).
+  Fermati e dillo al desk.
+
 ## Regole
 
 - Non lanciare run `misura`, `s1`, `is` o `oos`, né `backtest-engine/esegui.py`, `misura.py` o altro che stampi
@@ -114,4 +127,4 @@ tocca per averne di più, lo decide il desk.
 ## Risposta
 
 Una riga al desk: il file scritto e la versione caricata, l'id della run di meccanica, quanti trade dice contro
-quelli attesi, e ogni scelta che la regola non diceva. Con tutti gli asset: il modello, e una riga per asset.
+quelli attesi, l'esito del troncamento, e ogni scelta che la regola non diceva. Con tutti gli asset: il modello, e una riga per asset.

@@ -150,6 +150,11 @@ Per le strategie rilevanti `$LAB mostra <slug>` (e i numeri) prima di parlarne.
 La costruzione (s1, is, oos) si gira prima col motore (calibrato su DPB e Overnight Bias al 100% dei trade),
 dentro il Lab, sui dati di datalake. Tu:
 
+0. Prima dello s1 leggi la meccanica del codice in vigore (`$LAB run-elenco <slug>`, `$LAB run-leggi <run>`):
+   **si va avanti solo se `troncamento` è `PASSA`**. Se manca la run, o dice `troncamento non fatto`, lancia
+   `$LAB run <slug> meccanica --attendi`; se lo dice ancora, il Lab va ricostruito: fermati e dillo a Mario. Con
+   `FALLISCE` → coder `MODE=bug` (corregge il codice, non la regola; se deve cambiare la regola, dillo a Mario).
+   Con `NON VERIFICABILE` fermati e di' a Mario il motivo.
 1. `$LAB run <slug> s1 --attendi`: stampa i report del motore (x1 e x10). Judge con quei due report.
 2. Se passa: `$LAB run <slug> is --attendi`, judge (valido o invalido). Con l'IS valido, la **griglia** di
    robustezza (fase 6, solo l'IS, informativa): `$LAB run <slug> griglia --attendi` (prende gli intervalli dal

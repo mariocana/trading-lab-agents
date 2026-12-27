@@ -149,6 +149,9 @@ scrivi il dossier e di' l'esito una volta sola.
   Guarda il numero di trade contro quello atteso dall'ipotesi, giorni e orari; `--giorno AAAA-MM-GG` per un giorno
   che non torna. Se non torna, rimanda al coder l'errore, senza numeri di performance (non ne hai ancora visti).
   Quando la meccanica torna, «Trade contro il minimo» (sotto) prima di qualsiasi misura.
+  Nella stessa run guarda il `troncamento`: **si misura solo con `PASSA`**. Con `FALLISCE` rimanda al coder (corregge
+  il codice, non la regola); se per correggere serve cambiare la regola, l'idea si ferma e lo dici a Mario. Con
+  `NON VERIFICABILE` non misurare e di' a Mario il motivo.
 - **Il passo 4 non è un giudizio.** Se la regola è ambigua il coder si ferma: torna al
   ricercatore solo per chiarire quello che c'era già scritto. Una regola cambiata è un'idea nuova.
 - **Il passo 5**: `$LAB run <id> misura --attendi`. Il Lab gira la misura sul periodo del perimetro, conta lo
@@ -196,7 +199,9 @@ Vale la run `meccanica` `fatta`, sulla versione di codice in vigore, senza «sol
 periodo di misura del perimetro. Controlla queste cose nell'elenco, non nel riassunto del coder. Solo se una run
 così non c'è (mai girata o finita in errore; una «in coda» o «in corso» si aspetta con
 `$LAB run-leggi <run> --attendi`) lanciala tu, una: `$LAB run <id> meccanica --attendi`. Un codice
-ricaricato è una versione nuova, e la meccanica della vecchia non vale più: la rifà il coder, e si rifà il confronto con il minimo. Il `--giorno` su una
+ricaricato è una versione nuova, e la meccanica della vecchia non vale più: la rifà il coder, e si rifà il confronto con il minimo. Una run che dice
+`troncamento non fatto` (girata prima del test) non vale: lanciane una; se lo dice ancora, il Lab va ricostruito:
+fermati e dillo a Mario. Il `--giorno` su una
 data che non torna è un'altra cosa, e si può sempre fare. La meccanica non occupa posti nel tetto mensile (contano
 solo le idee misurate) e gira sullo stesso periodo della misura: il suo numero di trade è quello che avrà la
 misura.
