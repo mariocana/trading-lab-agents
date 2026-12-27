@@ -66,7 +66,9 @@ prezzo che usi).
 
 **4. I punti deboli**, al massimo cinque, dal più grave: fonti non verificate, nessun flusso
 obbligato, nessun perdente identificabile, campione vecchio, t dichiarato basso, voci del filtro
-con `no` o `non verificato`. Sono quello che finisce nel dossier.
+con `no` o `non verificato`. Sono quello che finisce nel dossier. Guarda anche il **controllo negativo**
+dell'ipotesi (sezione 8): se non discende dal meccanismo, se è così facile che qualunque risultato lo passa, se non
+si può leggere come scritto o se manca, è un punto debole, mai un KILL.
 
 **5. Una riga `RISERVA:`** — `sì` se manca una voce che il filtro di quel tipo di fonte chiama
 eliminatoria (paper: 1, 3, 8; praticante: P2, P3, P6) o se la fonte più vicina dice il contrario

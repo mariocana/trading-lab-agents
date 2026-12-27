@@ -248,6 +248,7 @@ dopo la misura e sul dossier.
 | Fonti: autore, anno, rivista, pagina, cosa dice | ricercatore, verificate dal critico |
 | I filtri di `come_scegliere_un_paper.md`, uno per riga, con sì / no / non stabilito | critico |
 | Cosa la ucciderebbe, e la soglia della misura | ricercatore, prima della misura |
+| Controllo negativo: dove il vantaggio non deve esserci, e l'esito | ricercatore prima della misura; il desk confronta dopo |
 | Misura: eccesso sul caso, setup al giorno, dollari al giorno per micro, periodo, dati usati | codice |
 | I due punti più deboli che la SPEC deve guardare | critico |
 

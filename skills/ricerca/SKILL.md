@@ -78,7 +78,7 @@ si ferma lì; SOPRA vuol dire «va almeno a un conto», e la voce `measure` dice
 | passo | chi | cosa | nel Lab |
 |---|---|---|---|
 | 1 | tu | nome dell'idea (`minuscole_con_trattini_bassi`), orizzonte, mercato: un asset fisso o tutti (sotto). `$LAB cerca <2-4 parole>`, che cerca anche nello storico di lab.py: è `GIA_FATTO`. Poi `$LAB idea` | l'idea, con il perimetro in vigore |
-| 2 | `ricerca-ricercatore` | ipotesi, meccanismo, chi perde, fonti con pagina, regola eseguibile, soglia | tu carichi `ipotesi` |
+| 2 | `ricerca-ricercatore` | ipotesi, meccanismo, chi perde, fonti con pagina, regola eseguibile, soglia, controllo negativo | tu carichi `ipotesi` |
 | 3 | `ricerca-critico` | fonti riaperte, il filtro del tipo di fonte, conto dei costi | tu carichi `critica`: GO o KILL, e una riga `RISERVA` |
 | 4 | `ricerca-coder` | la regola come strategia del motore, caricata e controllata con la meccanica | il codice python, legato all'ipotesi |
 | 4b | tu | la meccanica del coder, letta (non rilanciata), e i trade contro il minimo | niente di nuovo |
@@ -135,6 +135,10 @@ $LAB documento <id> critica research-engine/idee/<id>/critique.md        # dopo 
 parole semplici. Se non passa niente (SOTTO SOGLIA, con tutti gli asset a gruppo finito), al 5 non fermarti:
 scrivi il dossier e di' l'esito una volta sola.
 
+- **Al passo 2, prima di caricare l'ipotesi**, guarda che abbia il **controllo negativo** (sezione 8): dove il
+  vantaggio non deve esserci, perché, come si legge, quando «compare» (oppure `nessun controllo possibile:` con il
+  motivo). Se manca, rimandala al ricercatore. Vale per le ipotesi scritte da ora: un'idea già caricata senza
+  controllo **non si blocca** e non si ricarica per aggiungerlo (nel dossier: `controllo negativo: non dichiarato`).
 - **Il critico dà KILL solo per ragioni dure**: fuori perimetro, regola non eseguibile, conto
   dei costi che non passa nemmeno nel caso favorevole, dati che non abbiamo, variante non
   dichiarata. Fonti deboli, nessun flusso obbligato e nessuno che perde sono punti deboli, non
@@ -160,11 +164,12 @@ scrivi il dossier e di' l'esito una volta sola.
   guardare. Poi confronta tu la misura con i minimi di ogni destinazione del
   perimetro, per sapere a quali conti può andare, e con la soglia che il ricercatore ha scritto nell'ipotesi,
   se era più severa. Se rifiuta per il tetto mensile, l'idea aspetta: non si misura in altro modo.
+- **Dopo la misura, il controllo negativo** («Controllo negativo», sotto), prima del dossier.
 - **SOTTO SOGLIA**: scrivi il dossier, di' l'esito a Mario e il lavoro è finito. Con tutti gli asset questo vale
   solo a gruppo finito e se non passa nessun asset; per i controlli conta la soglia alzata (punti 5-8 di «Tutti gli
   asset»). Se un controllo la passa, per quello resta il passo 7, anche con il principale sotto.
   Non rimandare i numeri al ricercatore o al coder, e non proporre di cambiare un parametro.
-- **Il passo 6**: il dossier mette in fila, senza riscriverli, l'ipotesi, la critica e la misura (t, trade,
+- **Il passo 6**: nel dossier c'è sempre la riga del controllo negativo, con il suo esito. Il dossier mette in fila, senza riscriverli, l'ipotesi, la critica e la misura (t, trade,
   t senza il miglior 1% e quanto del netto fanno quei trade, eccesso, errori standard, trade al giorno, dollari
   al giorno per micro, periodo). In cima una riga con i conti a cui
   può andare e perché (per ogni destinazione: sopra o sotto i suoi minimi; serve a `/lab` per scrivere la SPEC
@@ -222,6 +227,35 @@ meno del minimo.
 Non proporre di cambiare parametri, finestra o regola per arrivare al minimo, e non chiederlo al coder: sarebbe
 un'idea nuova.
 
+## Controllo negativo
+
+L'ipotesi ha scritto, prima di qualsiasi numero, dove il vantaggio **non** deve esserci. Dopo la misura si
+confronta, una volta, con quello che ha scritto: nessun altro filtro, nessuna seconda fascia «per vedere».
+
+- **Sugli stessi trade** (il caso normale): `$LAB controllo <run della misura> --anni|--mesi|--giorni|--uscita|--date
+  ...` con il filtro dichiarato. Non lancia niente: non è uno sguardo nuovo. Con tutti gli asset si fa sulla misura
+  del principale.
+- **Un asset del gruppo**: la sua riga è già nella tabella. Non si promuove mai, neanche sopra la soglia alzata, e
+  non va a `/lab`; `k` resta cinque.
+- **Una run in più**, solo se l'ipotesi l'ha dichiarata, e solo dopo la misura dell'idea (se l'idea è SOTTO SOGLIA
+  non serve: il posto resta libero). È un'idea separata `<id>_controllo` con `--madre <id>`, con la stessa ipotesi
+  caricata, codice dal coder (che scrive la regola di controllo dichiarata), meccanica e troncamento come sempre, e
+  poi la misura: **occupa un posto nel tetto mensile**, quindi prima `$LAB tetto` e il sì di Mario. Se dice no, o non
+  ci sono posti: `non verificato`. **Mai** `run <id> misura chiave=valore` sull'idea per fare il controllo: sarebbe
+  uno sguardo che il tetto non conta e una voce `measure` dell'idea con un'altra regola. L'idea di controllo non va
+  mai a `/lab`, qualunque numero esca, e il suo `sopra_per` non si legge come una promozione.
+
+**Nel dossier**, una riga: dove, cosa ci si aspettava, cosa è uscito (trade, media e t dentro e fuori) e l'esito,
+con il criterio dell'ipotesi:
+
+- `non compare`: il motivo regge a questo controllo (non è una prova che l'idea funzioni);
+- `compare`: **il motivo economico è indebolito**, e lo dici a Mario in quelle parole;
+- `non dice niente` (pochi trade), `non verificato` o `non dichiarato`.
+
+Il controllo non cambia soglie né esito della misura, non diventa un filtro da aggiungere alla regola e non fa
+passare l'ora, il regime o l'asset di controllo: chi li vuole provare apre un'idea nuova con `--madre`, con la sua
+ipotesi e il suo posto.
+
 ## Tutti gli asset (dal 22/12/2026)
 
 La stessa regola provata su ES, NQ, CL, GC e BTCUSDT: cinque idee nel Lab (`<id>_es`, `<id>_nq`, `<id>_cl`,
@@ -247,7 +281,8 @@ critica, quello del principale).
    `$LAB run <id>_<asset> misura --attendi` per tutti e cinque, il principale per primo, anche se va male. L'esito
    si dà solo quando sono finite tutte e cinque. Una misura che si ferma (meno di due trade, o
    senza un vinto e un perso) è «non misurabile» e resta una riga della tabella.
-6. **Le soglie.** `k` è il numero di asset dichiarati nell'ipotesi (cinque), anche quelli falliti o non
+6. **Le soglie.** (Qui «controllo» è ogni asset diverso dal principale. L'asset che l'ipotesi dichiara **controllo
+   negativo** fa eccezione: non si promuove mai.) `k` è il numero di asset dichiarati nell'ipotesi (cinque), anche quelli falliti o non
    misurabili. Il principale si legge con i minimi del perimetro come sono. Ogni altro asset (controllo) si
    promuove solo se passa i minimi di almeno una destinazione con `t_min` sostituito dalla soglia alzata (o da quella dell'ipotesi, se è più alta), da
    calcolare per ogni destinazione con il suo `t_min` letto dal Lab:
@@ -261,7 +296,8 @@ critica, quello del principale).
    usano per dire a che conto va (il Lab conta solo i giorni lun-ven). Caricalo sulle cinque idee.
 8. **Chi non passa.** Il principale sotto i suoi minimi, e un controllo sotto la soglia alzata anche se il Lab lo
    dà SOPRA: nel dossier sono sotto soglia.
-9. **A `/lab`, S1 e OOS** vanno solo gli asset che Mario sceglie, tra quelli che passano la loro soglia,
+9. **A `/lab`, S1 e OOS** vanno solo gli asset che Mario sceglie, tra quelli che passano la loro soglia (mai
+   l'asset che l'ipotesi ha dichiarato controllo negativo),
    dichiarati tutti insieme prima del primo OOS: `/lab nuova <id>_<asset>`.
 
 ## Il muro

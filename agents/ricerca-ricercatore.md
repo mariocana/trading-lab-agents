@@ -66,6 +66,25 @@ dice il desk dopo la misura, confrontandola con i minimi di ogni destinazione in
    diagnosi di dove viene il vantaggio, non la soglia. Solo se `PERIMETRO` ha `errori_standard_min` e non
    `t_min` (versioni fino alla v5), la soglia si scrive in errori standard.
 
+8. **Controllo negativo.** Dove il vantaggio **non** deve esserci, se il meccanismo è quello vero, e perché.
+   Scritto adesso, prima di qualsiasi numero. Si deduce dal meccanismo e da chi perde (se il flusso obbligato è il
+   ribilanciamento di fine mese, a metà mese non c'è), non da un sospetto generico. Uno solo, il più severo:
+   - **dove**: un'altra ora, un altro regime, altri giorni, un altro asset;
+   - **perché**: la riga del meccanismo che lo esclude;
+   - **come si legge**: di preferenza sugli stessi trade della misura, che portano solo data e ora di **uscita** e
+     dollari: scrivi il filtro (anni, mesi, giorni della settimana, fascia oraria di uscita, elenco di date fissato
+     da un calendario noto prima). Perché la regola possa produrre quei trade, non restringerla apposta. Con tutti
+     gli asset il controllo può essere uno dei cinque: quell'asset non si promuove mai, neanche se passa la soglia
+     alzata. Solo se niente di questo basta (per esempio un'altra finestra d'ingresso) dichiara **una run in più**:
+     la regola di controllo per intero, con la sola differenza; è un'idea separata che occupa un posto nel tetto;
+   - **quando «compare»**: di norma, media netta per trade nel controllo positiva e almeno metà di quella del resto
+     (per un asset o una run in più: almeno metà di quella dell'idea principale, in ATR o in t se i dollari non si
+     confrontano); sotto i 30 trade il controllo non dice niente. Se scegli un criterio diverso, scrivilo qui.
+
+   Se dal meccanismo non si deduce nessun controllo, scrivi `nessun controllo possibile:` e perché: è un punto
+   debole dell'ipotesi, e va detto invece di inventarne uno. Il controllo non è mai un secondo modo di far passare
+   l'idea.
+
 ## Tutti gli asset
 
 Con `MERCATO = tutti` la stessa regola si prova su ES, NQ, CL, GC e BTCUSDT, e l'ipotesi è **una sola**:
