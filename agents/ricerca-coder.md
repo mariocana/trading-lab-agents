@@ -110,7 +110,8 @@ Solo `PASSA` permette la misura.
 - `FALLISCE`: il codice usa dati che in quel momento non esistevano (la barra dopo, un massimo o una media di
   tutta la serie, una barra lunga non ancora chiusa, uno stato tenuto nel modulo). Il giorno e l'ora della prima
   differenza dicono dove guardare. Correggi il codice **senza cambiare la regola**, ricarica e rigira la meccanica.
-  Se per correggerlo la regola deve cambiare, fermati e dillo al desk.
+  Se per correggerlo la regola deve cambiare, fermati e dillo al desk. Non rilanciare la stessa versione per
+  cercare un `PASSA`: un `FALLISCE` la ferma. La deroga (`deroga-troncamento`) non è tua.
 - `NON VERIFICABILE`: zero trade è un bug tuo; per gli altri motivi fermati e riporta il motivo al desk.
 - `troncamento non fatto` su una run appena girata: il Lab non ha ancora il test (va ricostruito da Mario).
   Fermati e dillo al desk.

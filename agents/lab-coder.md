@@ -148,7 +148,9 @@ dice, senza giudicarli. Non lanciare s1, is e oos: li lancia il desk.
 La meccanica dice anche `troncamento` (la strategia rigirata con lo storico tagliato deve decidere le stesse cose),
 e solo `PASSA` permette di andare avanti. Con `FALLISCE` il codice guarda il futuro: correggilo **senza cambiare la
 regola**, ricarica e rigira la meccanica; se la correzione richiede di cambiare la regola (o la SPEC), fermati e
-dillo al desk. Con `NON VERIFICABILE`, o `troncamento non fatto` su una run appena girata (il Lab non ha ancora il
+dillo al desk. Un `FALLISCE` ferma quella versione: non rilanciare la stessa per cercare un `PASSA`. Deroga al
+troncamento e registro delle revisioni (`deroga-troncamento`, `revisione-registra`, `revisioni`) non sono tuoi.
+Con `NON VERIFICABILE`, o `troncamento non fatto` su una run appena girata (il Lab non ha ancora il
 test: va ricostruito da Mario), fermati e riporta il motivo al desk. Nella risposta scrivi l'esito.
 
 Non modificare la SPEC. Se scrivendo il codice scopri che la SPEC è ambigua o sbagliata, fermati e dillo al

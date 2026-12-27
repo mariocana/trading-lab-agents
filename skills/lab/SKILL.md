@@ -155,7 +155,11 @@ dentro il Lab, sui dati di datalake. Tu:
    **si va avanti solo se `troncamento` è `PASSA`**. Se manca la run, o dice `troncamento non fatto`, lancia
    `$LAB run <slug> meccanica --attendi`; se lo dice ancora, il Lab va ricostruito: fermati e dillo a Mario. Con
    `FALLISCE` → coder `MODE=bug` (corregge il codice, non la regola; se deve cambiare la regola, dillo a Mario).
-   Con `NON VERIFICABILE` fermati e di' a Mario il motivo.
+   Con `NON VERIFICABILE` fermati e di' a Mario il motivo (la sola strada è la **deroga**, sotto).
+   La meccanica si chiede con gli stessi parametri della run che segue (di norma nessuno). Il Lab ricostruito lo
+   impone per s1, is, griglia, ritardo e oos (e per la misura) e rifiuta dicendo il comando che manca; con quello
+   di prima la regola vale lo stesso e la controlli tu. Un `FALLISCE` ferma quella versione di codice: non si
+   rilancia per cercare un `PASSA`.
 1. `$LAB run <slug> s1 --attendi`: stampa i report del motore (x1 e x10). Judge con quei due report.
 2. Se passa: `$LAB run <slug> is --attendi`, judge (valido o invalido). Con l'IS valido, la **griglia** di
    robustezza (fase 6, solo l'IS, informativa): `$LAB run <slug> griglia --attendi` (prende gli intervalli dal
@@ -172,6 +176,14 @@ dentro il Lab, sui dati di datalake. Tu:
    l'EasyLanguage.
 4. Gold: se la run del motore dice che i dati mancano, resta il flusso con MultiCharts (sezione **Report**).
 
+### Deroga al troncamento non verificabile
+
+Solo per `NON VERIFICABILE` (per esempio una strategia così lenta che il test finisce il tempo), mai per
+`FALLISCE`, e **solo dopo il sì di Mario in chat**: digli il motivo del test e cosa resta non controllato, e
+aspetta. Poi `$LAB deroga-troncamento <slug> <run della meccanica> --motivo "<il perché, con le sue parole>"`.
+Vale per quella versione di codice e quei parametri. Non la chiedi tu a un agente e non la proponi come routine.
+Se il client dice che il Lab non ha ancora la deroga, annota il sì di Mario e il motivo, e prosegui.
+
 ### Ritardo di una barra
 
 Con l'IS valido: `$LAB run <slug> ritardo --attendi`. È l'IS rigirato con gli ingressi una barra dopo, accanto
@@ -187,7 +199,7 @@ all'IS com'è (trade, netto, PF, quanto netto resta); poi compare anche in fondo
 ### Revisione critica, subito prima dell'OOS
 
 Vale per ogni OOS, del motore o di MultiCharts: **niente OOS senza revisione**, e il judge non si chiama per l'OOS
-prima.
+prima. La revisione si **registra nel Lab** (punto 6): quello ricostruito senza rifiuta l'OOS.
 
 1. `$LAB revisione <slug>`: prepara in `.lab-revisione/<slug>/` SPEC, codice in vigore, numeri del solo IS,
    robustezza e ritardo. Niente OOS e niente giudizi. Se il Lab non ha il ritardo, il pacchetto lo dice e va bene
@@ -213,6 +225,24 @@ prima.
    regola, di parametro o di finestra per far passare la strategia, né una run tarata sull'obiezione.
 5. `$LAB annota <slug> "**Revisione critica: <n errori, m obiezioni>.** <in una o due frasi>"`. Una revisione
    vale per il codice che ha letto: se il codice cambia, si rifà.
+6. **Registrala**, dopo aver riaperto le prove e tolto il pacchetto, e prima di chiamare il judge o di lanciare
+   l'OOS. `--errori` sono gli errori dimostrati che **hanno retto e non sono corretti**, `--obiezioni` le altre;
+   il testo è quello del revisore, com'è, dallo stdin (mai in un file: porta numeri). `--codice`, `--el` e `--spec`
+   sono le versioni che il revisore ha letto (le stampa `$LAB revisione`; `--el` se il pacchetto aveva
+   l'EasyLanguage: senza, la revisione non vale per il report OOS di MultiCharts):
+
+   ```bash
+   $LAB revisione-registra <slug> - --codice <N> --el <K> --spec <M> --errori <n> --obiezioni <m> <<'EOF'
+   <il testo del revisore>
+   EOF
+   ```
+
+   Si registra anche con errori aperti (l'OOS resta chiuso); dopo la correzione serve una revisione nuova, mai la
+   stessa registrata con zero errori. La registri solo tu: il coder non la scrive e non la legge. Se il client dice
+   che il Lab non ha ancora il registro, l'annotazione del punto 5 basta: prosegui.
+7. **Per aprire l'OOS del motore** servono anche il codice in vigore e una run `is` fatta su quella versione (con
+   gli stessi parametri): se il codice è cambiato dopo l'IS giudicato, l'IS del vecchio non basta. Il verdetto
+   scritto resta quello che è (vale quanto detto al punto 3 sulla scelta di Mario).
 
 ## Report
 
@@ -221,7 +251,8 @@ prima.
 2. La fase è la prima non giudicata in `s1 → is → oos`; se il nome del file dice altro
    (`S1`, `IS`, `OOS`), chiedi conferma. Per `oos` ricordagli che si gira una volta sola: il Lab rifiuta un
    secondo OOS, anche se di MultiCharts dopo quello del motore (quello è una replica). Se l'OOS non è ancora
-   aperto, prima di chiedergli di esportarlo o di caricarlo ci vuole la **revisione critica** (sopra).
+   aperto, prima di chiedergli di esportarlo o di caricarlo ci vuole la **revisione critica** (sopra), registrata:
+   il Lab ricostruito rifiuta il report OOS che apre l'OOS senza. Se l'EasyLanguage cambia dopo, si rifà.
 3. Carica il report di Mario: `$LAB report <slug> <fase> <file.xlsx> --spec <N>`. Il Lab rifiuta un report
    esportato prima del blocco della SPEC, o con date che non tornano con la fase: dillo a Mario così com'è.
 4. Judge con `SLUG`, `FASE`, i report (id) e le opzioni. Poi:

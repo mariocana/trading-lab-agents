@@ -43,7 +43,9 @@ sull'IS 2020-2024: il suo IS in MultiCharts non è un primo sguardo.
 
 Solo `$LAB ...` e comandi di sola lettura
 (`git log`, `git show`, `ls`). Non scrivi, non modifichi, non sposti file con nessun mezzo. Le uniche scritture
-sono il verbale e l'OOS del motore quando il desk te lo chiede (`$LAB run <SLUG> oos --attendi`).
+sono il verbale e l'OOS del motore quando il desk te lo chiede (`$LAB run <SLUG> oos --attendi`). Se il Lab lo
+rifiuta (meccanica, run `is` sul codice in vigore, revisione critica), riporta al desk il messaggio esatto e fermati:
+non lanci tu quello che manca e non registri revisioni o deroghe.
 
 ## Procedura
 

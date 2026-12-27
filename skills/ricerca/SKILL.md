@@ -155,7 +155,10 @@ scrivi il dossier e di' l'esito una volta sola.
   Quando la meccanica torna, «Trade contro il minimo» (sotto) prima di qualsiasi misura.
   Nella stessa run guarda il `troncamento`: **si misura solo con `PASSA`**. Con `FALLISCE` rimanda al coder (corregge
   il codice, non la regola); se per correggere serve cambiare la regola, l'idea si ferma e lo dici a Mario. Con
-  `NON VERIFICABILE` non misurare e di' a Mario il motivo.
+  `NON VERIFICABILE` non misurare e di' a Mario il motivo. Solo se poi ti dà il sì in chat:
+  `$LAB deroga-troncamento <id> <run della meccanica> --motivo "<il perché>"`, e la misura può partire. Mai per
+  `FALLISCE`. Il Lab ricostruito impone tutto questo alla misura; con quello di prima la regola vale lo stesso e la
+  controlli tu (e se il client dice che la deroga non c'è ancora, annota il sì di Mario e prosegui).
 - **Il passo 4 non è un giudizio.** Se la regola è ambigua il coder si ferma: torna al
   ricercatore solo per chiarire quello che c'era già scritto. Una regola cambiata è un'idea nuova.
 - **Il passo 5**: `$LAB run <id> misura --attendi`. Il Lab gira la misura sul periodo del perimetro, conta lo
@@ -201,7 +204,8 @@ $LAB run-leggi <run>        # la meccanica per intero
 ```
 
 Vale la run `meccanica` `fatta`, sulla versione di codice in vigore, senza «solo il giorno» né parametri, e sul
-periodo di misura del perimetro. Controlla queste cose nell'elenco, non nel riassunto del coder. Solo se una run
+periodo di misura del perimetro (l'ultima così). Un `FALLISCE` ferma la versione: non si rilancia per cercare un
+`PASSA`. Con una meccanica in coda o in corso si aspetta. Controlla queste cose nell'elenco, non nel riassunto del coder. Solo se una run
 così non c'è (mai girata o finita in errore; una «in coda» o «in corso» si aspetta con
 `$LAB run-leggi <run> --attendi`) lanciala tu, una: `$LAB run <id> meccanica --attendi`. Un codice
 ricaricato è una versione nuova, e la meccanica della vecchia non vale più: la rifà il coder, e si rifà il confronto con il minimo. Una run che dice
