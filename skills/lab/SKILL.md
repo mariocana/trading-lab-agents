@@ -142,7 +142,8 @@ Per le strategie rilevanti `$LAB mostra <slug>` (e i numeri) prima di parlarne.
    non va **prima del blocco**, il coder la corregge (una versione nuova). Dopo il blocco una SPEC cambiata
    è una variante.
 5. Coder, `MODE=codice` (EasyLanguage, Python, checklist). `$LAB annota <slug> "**Codice pronto.** <cosa>"`.
-   Poi le fasi col motore (sezione **Motore Python**). Su NQ/ES non serve niente da Mario fino alla replica;
+   Poi le fasi col motore (sezione **Motore Python**). Su NQ/ES non serve niente da Mario fino alla replica,
+   che vuole solo IS e OOS: l'export S1 di MultiCharts non si chiede;
    su Gold di' a Mario cosa girare in MultiCharts: il file da esportare (`$LAB esporta <slug>`), chart,
    periodo, nome dell'xlsx (dalla checklist), e che poi basta `/lab report <slug> <file>`.
 

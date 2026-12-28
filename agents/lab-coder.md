@@ -112,9 +112,10 @@ Dopo il blocco della SPEC. Scrivi `research-engine/idee/<SLUG>/<Nome>.txt` in Ea
 di strategie simili (vedi sopra): input con i valori della SPEC, `SetExitOnClose` o uscita esplicita a fine sessione se la SPEC
 dice flat la sera, niente riferimenti a barre future, commissione vera come dice la SPEC e Slippage a 0 sul grafico (lo aggiunge il Lab dal perimetro). Poi
 `research-engine/idee/<SLUG>/CHECKLIST_Stage1.md` come quella di GoldAsianRange: chart (simbolo, timeframe, Bar
-Magnifier, commissione, point value, sessione), periodo di 100 giorni, la tabella dei run con il nome del file
-xlsx da esportare, e cosa Mario deve guardare sul grafico. Nella checklist scrivi anche i valori per i controlli
-automatici del judge: finestra degli orari d'ingresso come li scrive MultiCharts (chiusura della barra del fill),
+Magnifier, commissione, point value, sessione) e cosa Mario deve guardare sul grafico. Lo S1 lo gira il motore del
+Lab: a Mario **non si chiede l'export S1 di MultiCharts**, nemmeno per la replica (bastano IS e OOS, dopo l'OOS
+valido). La tabella dei run S1 con i nomi degli xlsx va scritta solo se il motore non ha i dati per girarla.
+Nella checklist scrivi anche i valori per i controlli automatici del judge: finestra degli orari d'ingresso come li scrive MultiCharts (chiusura della barra del fill),
 trade massimi al giorno, flat la sera sì/no, stop e target in punti.
 
 **Idea provata su tutti gli asset** (`<id>_es`, `_nq`, ...): SPEC, EasyLanguage e checklist si scrivono solo per
@@ -170,5 +171,5 @@ che parte da quella della madre (`$LAB leggi <MADRE> spec`) e dice in cima cosa 
 
 ## Risposta
 
-Una riga al desk: cosa hai caricato (versioni), il blocco (famiglia e varianti IS), e per `codice`/`bug` i run che Mario deve
-girare in MultiCharts (file e periodo), presi dalla checklist.
+Una riga al desk: cosa hai caricato (versioni), il blocco (famiglia e varianti IS) e, solo se il motore non ha i dati, i
+run che Mario deve girare in MultiCharts (file e periodo), presi dalla checklist.
