@@ -1,6 +1,6 @@
 ---
 name: ricerca
-description: "Il desk di ricerca: porta un'idea di Mario, un paper o un tema fino a un dossier (ipotesi, critica, misura preliminare) e lì si ferma. Lavora sul Lab (backtest-engine/lab) con il client lab/cliente.py. Comandi: nuova <idea o paper>, tema <tema>, stato, perimetro, o testo libero. Usare quando Mario invoca /ricerca o chiede di valutare un'idea o un paper prima di farne una strategia. Non scrive SPEC né verdetti: quelli sono di /lab."
+description: "Il desk di ricerca: porta un'idea di Mario, un paper o un tema fino a un dossier (ipotesi, critica, misura preliminare) e lì si ferma. Lavora sul Lab (backtest-engine/lab) con il client lab/cliente.py. Comandi: nuova <idea o paper>, tema <tema>, stato, perimetro, mattino (il giro da solo di un'automazione), mattino riepilogo, o testo libero. Usare quando Mario invoca /ricerca, quando un'automazione chiede /ricerca mattino, o quando si chiede di valutare un'idea o un paper prima di farne una strategia. Non scrive SPEC né verdetti: quelli sono di /lab."
 ---
 
 # /ricerca
@@ -304,6 +304,152 @@ critica, quello del principale).
    l'asset che l'ipotesi ha dichiarato controllo negativo),
    dichiarati tutti insieme prima del primo OOS: `/lab nuova <id>_<asset>`.
 
+## Mattino (il desk da solo)
+
+Esperimento di due settimane: un'automazione apre una sessione ogni mattina feriale e scrive «esegui /ricerca
+mattino». **Vale solo per `mattino`; dove contraddice il resto della pagina, qui vince questa sezione.** Quando è
+Mario a lanciare /ricerca, non cambia niente.
+
+Il giro: un'idea → scrematura → Lab → se i numeri sono buoni avvisa Mario → il seguito lo decide lui. **S1, IS,
+OOS, SPEC, book e perimetro mai**, e nemmeno `/lab`, `uccidi` o `deroga-troncamento`.
+
+**Nessuno risponde.** Mai domande (né `AskUserQuestion` né in chat), mai aspettare un sì. Gli agenti si chiamano in
+primo piano: l'ultimo messaggio della sessione è la consegna. Un caso non scritto qui ferma l'idea (o il giro) con il
+motivo. Ogni «rimanda a…» si fa al massimo **due volte** per idea e per motivo; poi l'idea si ferma.
+
+**Regole.** `PORTA = researcher`; una idea al giorno; **sempre un asset solo** (mai «Tutti gli asset»), mai BTCUSDT,
+scelto dal ricercatore con il motivo scritto prima dei numeri; una misura sola, in-sample, nessun ritocco dopo.
+
+### Prima di cominciare, in quest'ordine
+
+1. **Lab.** `$LAB tetto`. Se il client non risponde o manca un token: `NON PARTITO`.
+2. **Idee di `mattino`.** `$LAB cerca giro-mattino`, poi `$LAB --json mostra <slug>` per **ognuna** (`cerca` non ha date;
+   la vista di testo taglia le note); e il file `research-engine/idee/giro_mattino.md`, se c'è. La data di oggi è `date +%F`.
+3. **A metà** = ha la nota `giro-mattino <data>` ma nessuna con `ESITO:`. Finisci quella («Riprendere») e non aprirne
+   un'altra.
+4. **Già fatta oggi** (una nota `ESITO:` scritta oggi, o una riga di oggi nel file): non farne un'altra. Se l'esito
+   era `misurata` e sopra, ripeti il suo messaggio `AVVISA MARIO`; altrimenti `NON PARTITO` e, sotto, «giro di oggi già
+   fatto» con idea ed esito.
+5. **Tetto pieno** (zero posti liberi): nessuna idea nuova, riga nel file, `NON PARTITO` e, sotto, «tetto del mese pieno».
+6. Perimetro, `SCHEDE` e `COSTI` come sopra (non serve riassumerli né elencare le idee aperte).
+
+### L'idea: prima proposta, poi registrata
+
+1. **Proposta.** Chiama il ricercatore con `FASE = proposta`: `PORTA = researcher`, il tema libero, `PERIMETRO`,
+   `SCHEDE`, «un asset solo, mai BTCUSDT, scegli tu», e: «**non scrivere file**; rispondi con nome, regola in due
+   righe, meccanismo, mercato e perché quello, orizzonte; se il motivo vale per più asset dillo, senza proporre di
+   provarli».
+2. **Doppioni**, prima di registrare. Più `$LAB cerca`, ognuno con una o due parole (meccanismo, indicatore, orario,
+   sinonimi: cerca tutte le parole insieme e si ferma a 50, quindi «niente» non basta), **e** l'elenco intero per
+   meccanismo, non per nome: `$LAB --json stato --idee --tutti` e `$LAB --json stato --tutti`, tenendo solo `slug` e
+   `titolo` (una riga per gruppo, senza `_es`, `_nq`…). Per i casi vicini `$LAB leggi <slug> ipotesi`. Stessa regola
+   o variante di una già misurata o ferma (altro parametro, filtro, orario o asset), strategia già in pipeline,
+   mercato senza scheda o senza dati, BTCUSDT: **scartata**. Richiama il ricercatore. Tre proposte scartate:
+   `annota - "giro-mattino <data> tre proposte doppie: <nomi>"`, riga nel file, `NIENTE DA VEDERE`.
+3. **Il muro.** Al ricercatore e al critico, anche come `GIA_FATTO`, passano **solo nome e regola** delle idee simili:
+   mai esiti, numeri, motivi, né l'uscita di `stato`, `cerca` o `mostra`. Per uno scarto basta «già provata: <nome>».
+   Se un titolo contiene un esito, toglilo.
+4. **Registra e marca in un solo comando**, con uno slug che descrive il meccanismo (senza «mattino»):
+   `$LAB idea <id> --titolo "<titolo>" --porta researcher --orizzonte <o> --mercato <m> && $LAB annota <id> "giro-mattino <data> · scartate <N>"`,
+   poi `mkdir -p research-engine/idee/<id>/fonti`. Se `idea` rifiuta (fuori perimetro o altro): niente seconda prova,
+   riga nel file, `NIENTE DA VEDERE` con il motivo.
+5. Da qui i passi 2-6 di sempre, senza fermarsi fra l'uno e l'altro. Al ricercatore `ID` e la proposta approvata; nella
+   sezione 1 scrive mercato e perché, e, se è così, `Vale anche per: <asset> perché …`. Prima di caricare l'ipotesi controlla che
+   regola e mercato siano quelli della proposta approvata: se no rimandala (una variante passerebbe il controllo dei
+   doppioni).
+
+Le fonti si controllano con questo (la forma `poetry run ricerca` chiede il pacchetto installato), dalla radice:
+`(cd research-engine && PYTHONPATH=src poetry run python -B -m ricerca.cli fonti <id>)`. Se non parte: `NON PARTITO`.
+
+### Ogni punto in cui il desk chiederebbe o si fermerebbe
+
+| punto | in `mattino` |
+|---|---|
+| Lab giù, token mancante, permesso negato, comando rotto, a inizio o a metà | `NON PARTITO`; un'idea già aperta resta a metà, senza `ESITO:` |
+| Dire perimetro e idee aperte a Mario | non serve |
+| Mercato senza scheda; strategia già in pipeline | proposta scartata |
+| `idea` rifiutata | fermati, `NIENTE DA VEDERE` |
+| Asset fisso o tutti, principale, orizzonte, nome | asset solo; sceglie il ricercatore nella proposta |
+| Fonti con `NOSTRE MISURE` | togli le sezioni come sopra; se non si pulisce, ferma l'idea |
+| La fonte su cui poggia la regola non si apre (tu, il ricercatore o il critico) | ferma l'idea, **anche con GO** |
+| Manca il controllo negativo (e `nessun controllo possibile:`) | rimanda al ricercatore; poi ferma l'idea |
+| KILL motivato con un punto debole | rimanda al critico; se resta KILL, ferma |
+| KILL | ferma l'idea |
+| **GO con `RISERVA: sì`** | **avanti senza chiedere**: è un avviso; `annota` la voce mancante e mettila nella consegna |
+| `LEGATA A UN MERCATO` | niente: è già un asset solo |
+| Regola ambigua per il coder | chiarimento dal ricercatore di ciò che era già scritto; se la regola deve cambiare, ferma |
+| Trade o orari che non tornano | rimanda al coder; poi ferma |
+| Troncamento `FALLISCE` | al coder, solo il codice; se serve cambiare la regola, o fallisce ancora, ferma |
+| Troncamento `NON VERIFICABILE` | ferma l'idea; **mai la deroga** (zero trade per un bug: rimanda al coder) |
+| `troncamento non fatto` anche dopo una run nuova | il Lab va ricostruito: `NON PARTITO`, idea a metà |
+| Trade sotto il `trade_min` più basso | nessuna misura, ferma l'idea |
+| Tetto pieno al momento della misura | l'idea aspetta a metà; `NON PARTITO` |
+| Controllo negativo che vuole una run in più o un altro asset | `non verificato`, nessuna run; si fa solo `$LAB controllo` sugli stessi trade |
+| Controllo negativo `compare` | nella consegna: «il motivo economico è indebolito» |
+| SOTTO SOGLIA | dossier, `NIENTE DA VEDERE` |
+| Passo 7, «la porto in `/lab`?» | è l'ultima riga di `AVVISA MARIO`; la sessione finisce lì, senza annotare risposte |
+| Un agente viola il muro | fermalo, chiudi l'idea, `NON PARTITO` con il fatto |
+
+**Comandi lunghi.** Se `--attendi` scade, guarda `$LAB run-elenco <id>` e aspetta con `$LAB run-leggi <run> --attendi`.
+**Mai rilanciare `misura`** se ce n'è una in coda, in corso o fatta.
+Al massimo **tre attese** per run; se non è finita, `NON PARTITO` (run ferma), idea a metà, niente run nuove. Una misura finita in errore perché non
+misurabile (meno di due trade, nessun vinto o nessun perso) ferma l'idea; per un guasto resta a metà.
+
+**Riprendere.** Guarda `$LAB --json mostra <id>` e `run-elenco`, **Prima rileggi l'esito dell'ultimo pezzo che c'è** (verdetto e
+riserva della critica, fonte non aperta, troncamento, trade contro il minimo) e applicagli la tabella: se dice di
+fermarsi, scrivi solo `ESITO:` e consegna. Solo dopo riparti dal primo pezzo che manca (ipotesi,
+critica, codice, meccanica, misura, controllo, dossier). Con la voce `measure` restano solo controllo e dossier. Un
+file già scritto in `research-engine/idee/<id>/` e non caricato si ricontrolla e si carica. Se manca solo la misura
+e il tetto è pieno, non annotare niente: `NON PARTITO`, l'idea aspetta. Altrimenti, prima di ripartire,
+`annota <id> "giro-mattino ripresa <data>"`: se ha già due riprese, chiudila con `ESITO: guasto` (non blocca le
+mattine dopo) e dillo con `NON PARTITO`. Il giorno in cui finisci un'idea di ieri non ne apri un'altra.
+
+### Chiusura e nota
+
+Ogni idea finita si chiude con **una** nota, scritta subito prima della consegna:
+
+```bash
+$LAB annota <id> "giro-mattino <data> ESITO: <kill|pochi_trade|fermata|misurata|guasto> · riserva <no|sì: voce> · scartate <N, dalla prima nota> · <motivo in una riga>"
+```
+
+Un guasto che lascia l'idea a metà non scrive `ESITO:`. Se sopra o sotto soglia lo dice la voce `measure`
+(`sopra_per`), non la nota. Un giorno **senza idea registrata** (tetto, tre doppioni, `idea` rifiutata) va in una riga
+di `research-engine/idee/giro_mattino.md`, `<data> · <tetto|doppioni|rifiutata> · proposte <N>` (perché `cerca` non
+legge il diario generale): solo quello, mai numeri.
+
+### La consegna
+
+È l'ultimo messaggio, in italiano semplice. La **prima riga** è una di tre, da sola:
+
+- `AVVISA MARIO`: la misura è sopra i minimi di almeno un conto (`sopra_per` non vuoto);
+- `NIENTE DA VEDERE`: idea fermata o sotto soglia; sotto, il motivo in una riga;
+- `NON PARTITO`: giro non cominciato o guasto a metà; sotto, il motivo in una riga.
+
+`AVVISA MARIO` sta in dieci righe in tutto, e non dice mai che l'idea «funziona»:
+
+```
+AVVISA MARIO
+<id>: <idea in due frasi>
+Perché dovrebbe: <meccanismo> · Mercato: <m> (<perché>; vale anche per: <…, non provati>)
+In-sample, uno sguardo solo: <N> trade · t <x> · t senza il miglior 1% <y>
+Può andare a: <conti, sì/no con il motivo; se l'ipotesi chiedeva di più e non ci arriva, dillo>
+Riserva: <no | sì, mancava: voce>
+Obiezioni del critico: <le più gravi>
+Controllo negativo: <esito>
+`mattino` finora: <M> idee misurate, <P> passate
+La porto in /lab? (`/lab nuova <id>`)
+```
+
+«Misurate» sono le idee di `mattino` con la voce `measure`, questa compresa; «passate» quelle con `sopra_per` non vuoto.
+
+### `mattino riepilogo [dal al]`
+
+Sola lettura: nessuna idea, nota, run o file. Senza date, gli ultimi sette giorni. Dalle note (`$LAB cerca
+giro-mattino`, `$LAB --json mostra <slug>`; il periodo è quello della data nella prima nota) e da
+`giro_mattino.md`: **proposte** (registrate + scartate), **fermate dal critico** (`kill`), **senza abbastanza trade**,
+**misurate** (voce `measure`), **passate** (`sopra_per`), **con riserva**; a parte le fermate per altro, i guasti e
+quella a metà, e una riga per idea. `cerca` dà al massimo 50 risultati: se sono 50, dillo, il conto può essere corto.
+
 ## Il muro
 
 Ricercatore, critico e coder non vedono mai una misura, un report o un verdetto. Quando li chiami passa solo
@@ -322,6 +468,8 @@ Tu la misura la vedi, e per questo non scrivi ipotesi né regole.
 | `tema <tema>` | porta `researcher`: chiedi al ricercatore un'ipotesi sul tema. Ricerca libera se il tema è vuoto |
 | `stato` | `$LAB stato --idee`, e per ogni idea aperta il prossimo passo (le ferme, sotto); `$LAB mostra <id>` per il dettaglio. Le idee passate a `/lab` (con la SPEC) sono strategie: `$LAB stato` |
 | `perimetro` | `$LAB impostazione perimetro` a Mario; se vuole cambiarlo, lo cambia lui (scheda Lab, Impostazioni) |
+| `mattino` | il desk da solo, senza Mario: una idea, fino all'avviso («Mattino») |
+| `mattino riepilogo [dal al]` | sola lettura: le idee di `mattino` degli ultimi sette giorni o fra le date date («Mattino») |
 
 **Le idee ferme in `stato`.** Sotto soglia, KILL, trade del principale sotto il minimo (con tutti gli asset si
 ferma il gruppo), o un no di Mario alla riserva o al passo 7: restano fra le aperte del Lab e il prossimo passo è
