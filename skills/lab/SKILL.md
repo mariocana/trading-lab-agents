@@ -169,7 +169,9 @@ dentro il Lab, sui dati di datalake. Tu:
    **revisione critica** (sotto). Poi l'OOS, una volta sola: lo chiede il
    judge o tu (`$LAB run <slug> oos --attendi`), solo dopo l'IS valido. Quello del motore **è** lo sguardo
    all'OOS. Senza soglie di edge, ogni strategia che passa lo s1 arriva a guardare il suo OOS.
-3. Dopo ogni verdetto di' a Mario il risultato, con i numeri (`$LAB mostra <slug>`). Con l'OOS valido Mario gira in MultiCharts IS e OOS
+3. Dopo ogni verdetto di' a Mario il risultato, con i numeri (`$LAB mostra <slug>`). **Per lo `s1` niente
+   risultati** (gira su giorni che sono OOS): solo esito, numero di trade, periodo, orari, lati e controlli della
+   meccanica. Il client con `--ruolo mario` li nasconde già: non cercarli in altro modo (API, file, altro ruolo). Con l'OOS valido Mario gira in MultiCharts IS e OOS
    con la checklist, `$LAB report <slug> <fase> <file.xlsx> --spec <N>`, e il judge fa la replica
    (`replica <giudizio del motore> <report MC>`). Replica non ok (meno del 90% dei trade o net oltre il 10%)
    = la strategia si ferma finché non si capisce perché: di solito la versione Python non fa quello che fa

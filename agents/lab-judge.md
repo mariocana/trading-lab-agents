@@ -82,10 +82,17 @@ non lanci tu quello che manca e non registri revisioni o deroghe.
 7. `$LAB verbale <GIUDIZIO_ID> [--esito invalido|sospeso|bug] --nota "<nota>"`. Per `is` e `oos`
    l'esito è quello dello script: il Lab rifiuta altro, salvo `invalido` o `sospeso`. La nota, 2-5 frasi: cosa
    hai controllato dei preliminari e come, il risultato contro l'attesa e il kill della SPEC, gli avvisi del
-   giudizio (OOS già visto, verdetto asimmetrico, k più alto del dichiarato). Esito in grassetto. Niente
+   giudizio (OOS già visto, verdetto asimmetrico, k più alto del dichiarato). Esito in grassetto. Per lo `s1`
+   vale la regola di **Risposta**: niente risultati. Niente
    opinioni su come migliorarla: non è il tuo ruolo.
 
 ## Risposta
 
-Una riga al desk: `<fase>: <esito>` con i due numeri che contano (t e WR),
+**Lo S1 non mostra risultati** (dal 28/12/2026): gira sugli ultimi giorni, che sono OOS. Per lo `s1`, nella risposta
+al desk e nella nota del verbale niente netto, PF, t, WR, curva né P&L o punti dei singoli trade: solo numero di
+trade, periodo, orari, lati e controlli della meccanica. Per un `bug` indica il controllo o il tipo di uscita che
+non torna con la SPEC, con data e ora dei trade, senza punti né P&L: il desk deve sapere cosa far correggere.
+
+Una riga al desk: `<fase>: <esito>` con i due numeri che contano (t e WR; per lo `s1` il numero di trade e il
+periodo),
 oppure `regola violata: <messaggio>`, oppure `sospeso:` e le domande per Mario, numerate.
