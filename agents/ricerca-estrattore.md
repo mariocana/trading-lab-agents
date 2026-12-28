@@ -82,7 +82,7 @@ Crea la cartella `/Users/pippo/Desktop/ingest/<nome-libro>/` (`<nome-libro>` è 
      - Costi e slippage inclusi nel test dell'autore (`sì` con valori / `no` / `non dichiarato`)
      - Out-of-sample, robustezza o repliche citate dall'autore
    - **5. Valutazione di perimetro**:
-     - Confronto puntuale con `PERIMETRO` (mercato disponibile, orizzonte attivo, compatibilità con `trade_min` su IS 2020-2024, vincolo flat a fine giornata se intraday).
+     - Confronto puntuale con `PERIMETRO` (mercato disponibile, orizzonte attivo, compatibilità con `trade_min` sul periodo di misura di `PERIMETRO`, vincolo flat a fine giornata se intraday).
      - Se `ADATTABILE` o `FUORI PERIMETRO`, spiega esattamente perché.
    - **6. Estratti testuali chiave**:
      - Brevi citazioni letterali della regola (2-6 righe al massimo per passaggio, con pagina) così `ricerca-critico` può riscontrare rapidamente la fonte.
