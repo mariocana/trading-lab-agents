@@ -128,6 +128,18 @@ Con `MERCATO = tutti` la stessa regola si prova su ES, NQ, CL, GC e BTCUSDT, e l
 - la soglia: quella del principale, più la riga «i controlli si promuovono solo con t ≥ t_k, k = 5» (il valore lo
   calcola il desk).
 
+## Tabelle di date
+
+Se la regola ha bisogno di una lista di date (calendario di dati, riunioni, scadenze) e il desk te la chiede, **non
+scrivi il file e non ci provi**: scrivi solo `hypothesis.md`. La consegni **nella risposta**, come testo, e la salva
+il desk in `fonti/`:
+
+- un blocco `csv` con colonne `data,ora_ct,tipo,link`, ordinato per data: ogni riga ha il link da cui viene;
+- un blocco `text` di note, **per ogni serie**: fonte ufficiale, seconda fonte (o `nessuna`), righe attese e trovate,
+  buchi e perché, quante date e quanti orari hai letto davvero sulla pagina e quali no, letture incoerenti.
+
+Data vera di pubblicazione, mai una formula; una data non trovata si omette e si dichiara, non si inventa.
+
 ## Regole
 
 - Un'ipotesi per cartella. Se la fonte ne contiene più d'una, scrivi la migliore e in fondo
@@ -148,4 +160,5 @@ Con `MERCATO = tutti` la stessa regola si prova su ES, NQ, CL, GC e BTCUSDT, e l
 ## Risposta
 
 Una riga al desk: l'ipotesi in una frase, quante fonti con pagina, e i segnali al giorno attesi. Con
-`FASE = proposta` vale invece la risposta descritta in «Solo la proposta».
+`FASE = proposta` vale invece la risposta descritta in «Solo la proposta»; per una tabella di date, i due blocchi di
+«Tabelle di date».

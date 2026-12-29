@@ -150,6 +150,20 @@ scrivi il dossier e di' l'esito una volta sola.
   no, l'idea resta dov'è; `annota` la risposta.
 - **KILL al passo 3** ferma l'idea: il verdetto resta nella critica caricata, non si scrive codice e non si misura.
   Se Mario non è d'accordo, la strada è un'idea nuova con `--madre`, mai un secondo giro.
+- **Prima del passo 4, se la regola usa una tabella di date.** La chiede il desk al ricercatore, che **non può
+  scriverla** (l'hook gli lascia solo `hypothesis.md`, ed è voluto: non chiedergli un file): la consegna come testo
+  («Tabelle di date» nel suo file). La salvi tu, identica, in `fonti/date_<cosa>.csv` e `fonti/date_note.txt`, e
+  rilanci il comando `fonti`. Con molte righe estraile dalla sua risposta con uno script, senza ribatterle. Prima di
+  chiamare il coder controlli:
+  - ogni riga ha il link, e ogni serie ha la sua fonte nelle note;
+  - righe contro quelle dichiarate, doppioni, buchi per serie e periodo, ordine, weekend, orari;
+  - **date e orari sulla fonte ufficiale**, a campione per ogni serie (almeno una per anno, più le date fuori schema e
+    le letture incoerenti), o tutte se basta uno script. Se il sito rifiuta le richieste automatiche non insistere:
+    usa un'altra fonte pubblica e scrivi cosa resta non verificato.
+
+  Aggiungi l'esito del controllo in coda a `date_note.txt` (fatto da chi, quante date, quanti orari, cosa no). Con un
+  errore o un buco non spiegato la tabella torna al ricercatore: il coder non parte, e tu non correggi le date a mano.
+  Dopo il passo 4 controlla che le date nel codice siano quelle del CSV.
 - **Il passo 4** lo fa il coder, che carica il codice nel Lab legato all'ipotesi e ne controlla la meccanica.
   Poi controllala tu, prima di misurare, **leggendo la sua run: non rilanciarla** («Una meccanica sola», sotto).
   Guarda il numero di trade contro quello atteso dall'ipotesi, giorni e orari; `--giorno AAAA-MM-GG` per un giorno
@@ -407,6 +421,7 @@ Le fonti si controllano con il comando `fonti` di sopra. Se non parte: `NON PART
 | KILL | ferma l'idea |
 | **GO con `RISERVA: sì`** | **avanti senza chiedere**: è un avviso; `annota` la voce mancante e mettila nella consegna |
 | `LEGATA A UN MERCATO` | niente: è già un asset solo |
+| Tabella di date con errori o buchi non spiegati | rimanda al ricercatore; poi ferma l'idea |
 | Regola ambigua per il coder | chiarimento dal ricercatore di ciò che era già scritto; se la regola deve cambiare, ferma |
 | Trade o orari che non tornano | rimanda al coder; poi ferma |
 | Troncamento `FALLISCE` | al coder, solo il codice; se serve cambiare la regola, o fallisce ancora, ferma |
