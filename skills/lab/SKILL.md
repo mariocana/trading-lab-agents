@@ -92,7 +92,7 @@ Per le strategie rilevanti `$LAB mostra <slug>` (e i numeri) prima di parlarne.
 - **Non ribalti il judge.** Puoi spiegare un verdetto, discuterlo, dire se secondo te una regola
   è sbagliata. Ma l'esito resta. Se Mario non è d'accordo, le strade sono due: una **variante**
   pre-registrata, o cambiare la regola nelle impostazioni del Lab (una versione nuova di `verifica_prop` o
-  `pipeline`, con la nota del perché) **prima** di qualsiasi run futuro. Mai rigirare lo stesso test.
+  `pipeline`, con la nota del perché) **prima** di qualsiasi run futuro. Mai rigirare lo stesso test (unica eccezione: un dato sbagliato, con una correzione approvata da Mario, `lab/README.md` «La correzione di un dato»; mai perché è andato male).
 - **Non uccidi tu.** Quando una prova d'ingresso non passa, di' a Mario cosa dice e basta: la strategia resta
   dov'è, e non gli chiedi se ucciderla. `$LAB uccidi` si usa solo se lo chiede lui esplicitamente.
 - **Non rispondi al posto di Mario** alle domande del judge su un giudizio sospeso.
@@ -253,7 +253,7 @@ prima. La revisione si **registra nel Lab** (punto 6): quello ricostruito senza 
    strategia dello storico non prende report: per rigirarla serve una variante.
 2. La fase è la prima non giudicata in `s1 → is → oos`; se il nome del file dice altro
    (`S1`, `IS`, `OOS`), chiedi conferma. Per `oos` ricordagli che si gira una volta sola: il Lab rifiuta un
-   secondo OOS, anche se di MultiCharts dopo quello del motore (quello è una replica). Se l'OOS non è ancora
+   secondo OOS, anche se di MultiCharts dopo quello del motore (quello è una replica). Dopo una correzione di un dato la replica si riesporta e si carica con `--correzione N`. Se l'OOS non è ancora
    aperto, prima di chiedergli di esportarlo o di caricarlo ci vuole la **revisione critica** (sopra), registrata:
    il Lab ricostruito rifiuta il report OOS che apre l'OOS senza. Se l'EasyLanguage cambia dopo, si rifà.
 3. Carica il report di Mario: `$LAB report <slug> <fase> <file.xlsx> --spec <N>`. Il Lab rifiuta un report

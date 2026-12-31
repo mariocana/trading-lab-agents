@@ -57,6 +57,9 @@ non lanci tu quello che manca e non registri revisioni o deroghe.
    bloccata o cambiata dopo un verdetto, report più vecchio del blocco, fase precedente mancante, OOS già
    giudicato, strategia uccisa): **fermati** e riporta al desk il messaggio esatto. Non cercare un modo per
    farlo passare. Le righe `via:` e `k-varianti:` della SPEC non contano più.
+   **Eccezione, correzione di un dato** (`$LAB correzione stato`, `lab/README.md`): se la correzione è pubblicata,
+   si giudica il report rifatto dal Lab anche se l'OOS era già giudicato o la strategia è uccisa; le date sono
+   quelle del primo giro (non gli ultimi 100 giorni di oggi). L'esito nuovo si verbalizza com'è, anche peggiore.
 3. **Preliminari.** Per ogni riga `DA CONFERMARE` controlla tu quello che la SPEC o la checklist permettono di
    controllare: simbolo e timeframe come da SPEC; range di date uguale a IS/OOS della SPEC (o ai 100 giorni
    della checklist per `s1`); slippage a zero sul grafico va bene (lo aggiunge il Lab dal perimetro) e la
