@@ -177,6 +177,8 @@ dentro il Lab, sui dati di datalake. Tu:
    (`replica <giudizio del motore> <report MC>`). Replica non ok (meno del 90% dei trade o net oltre il 10%)
    = la strategia si ferma finché non si capisce perché: di solito la versione Python non fa quello che fa
    l'EasyLanguage.
+   **Se in MultiCharts il codice non compila**, l'agente sul PC non lo corregge e a Mario non si chiede il permesso di
+   farglielo correggere: coder `MODE=bug` nel Lab, versione nuova dell'EasyLanguage, e al PC si rimanda il file nuovo.
 4. Gold: se la run del motore dice che i dati mancano, resta il flusso con MultiCharts (sezione **Report**).
 
 ### Deroga al troncamento non verificabile

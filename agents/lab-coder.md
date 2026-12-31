@@ -118,6 +118,14 @@ valido). La tabella dei run S1 con i nomi degli xlsx va scritta solo se il motor
 Nella checklist scrivi anche i valori per i controlli automatici del judge: finestra degli orari d'ingresso come li scrive MultiCharts (chiusura della barra del fill),
 trade massimi al giorno, flat la sera sì/no, stop e target in punti.
 
+**Nomi delle variabili in EasyLanguage**: mai parole riservate o loro abbreviazioni, che in MultiCharts non compilano
+("this word has already been defined"). Niente nomi di una lettera: `i` è OpenInt, e `o`, `h`, `l`, `c`, `v`, `d`,
+`t` sono prezzi, volume, data e ora. Per un contatore usa un nome come `idx`. Togli le variabili dichiarate e non usate.
+
+**Se MultiCharts non compila**: l'agente sul PC di MultiCharts non tocca il codice, riporta l'errore e si ferma. Lo
+correggi tu qui, senza cambiare la logica, e lo ricarichi nel Lab come versione nuova; al PC va il file di quella versione.
+Se per compilare bisogna cambiare la logica, fermati e dillo al desk.
+
 **Idea provata su tutti gli asset** (`<id>_es`, `_nq`, ...): SPEC, EasyLanguage e checklist si scrivono solo per
 l'asset che il desk ti passa. Il Python c'è già, generato da `genera.py` e registrato: non riscriverlo e non
 modificarlo a mano; controlla che faccia quello che dice la SPEC (se no, fermati e dillo al desk) e ricaricalo

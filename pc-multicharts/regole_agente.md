@@ -11,6 +11,7 @@ Valgono per ogni agente che lavora in `C:\mc-agente`. Un compito può restringer
 - Cambiare simboli, sessioni, fonti o dati in QuoteManager: solo lettura, si chiude con Cancel.
 - Toccare `C:\ProgramData\McAgenteBlocco`, le attività pianificate, questo file, il fuso o l'orologio di Windows, firewall, utenti.
 - Terminare processi, installare programmi, aggirare il blocco orario.
+- Modificare il codice di una strategia, nemmeno in una copia `TEST_` e nemmeno per una variabile inutilizzata. Vale la sezione «Codice».
 - Registrare risultati nel Lab, fare commit o pubblicare qualcosa.
 
 ## Si può
@@ -31,6 +32,12 @@ Valgono per ogni agente che lavora in `C:\mc-agente`. Un compito può restringer
 - Due tentativi per via, tre vie per passaggio, poi fermati.
 - Se il proprietario sta usando il PC, fermati.
 - Se i numeri non tornano, non cambiare codice o impostazioni: riporta le differenze.
+
+## Codice
+- Il codice delle strategie arriva sempre dal Lab, da chi ci lavora. Qui si incolla com'è e si compila: cambia solo il nome dello studio (`TEST_...`). Gli input si impostano dal grafico, con i valori delle istruzioni.
+- Se non compila, fermati. Riporta il messaggio esatto, il numero e il testo della riga, il nome e la versione del file. Puoi dire quale pensi sia la causa, ma non provare correzioni.
+- Non chiedere al proprietario il permesso di correggere: la correzione la fa il Lab, che manda un file con una versione nuova. Il permesso di toccare il codice qui non si dà, nemmeno in un compito.
+- Ricevuto il file nuovo, sostituisci tutto il testo dello studio `TEST_` creato per quel compito, ricompila e scrivi nel rapporto quale versione hai usato.
 
 ## Impostazioni note
 - Windows è su Central Time (Chicago). Per GC, GCPROVA e COTGC il grafico va su Time Zone `Local`; `Exchange` mostra New York, un'ora avanti.
